@@ -190,6 +190,20 @@
   .cert.red .badge { background: rgba(239,68,68,.12); color: #ef4444; }
   .cert.sky .badge { background: var(--accent-soft); color: var(--accent); }
   .cert.green .badge { background: rgba(34,197,94,.12); color: #16a34a; font-weight: 600; font-size: 18px; }
+  .cert.orange .badge { background: rgba(249,115,22,.12); color: var(--accent-2); font-weight: 600; font-size: 18px; }
+  .cert.wide { grid-column: 1 / -1; }
+  .cert.wide > div:last-child { flex: 1; }
+  .ai-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .ai-badges a {
+    display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); transition: border-color .15s;
+  }
+  .ai-badges a:hover { border-color: var(--accent-2); text-decoration: none; }
+  .ai-badges b { font-size: 14.5px; }
+  .ai-badges span { font-size: 13px; color: var(--muted); }
+  .ai-badges a::after { content: "Vérifier →"; font-size: 12.5px; font-weight: 600; color: var(--accent-2); margin-top: 4px; }
+  @media (max-width: 860px) { .ai-badges { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .ai-badges { grid-template-columns: 1fr; } }
   .cert h3 { font-size: 19px; margin-bottom: 2px; }
   .cert .full { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
   .cert p { font-size: 15px; }
@@ -277,7 +291,7 @@ année     = <span class="t-s">1</span>
 langages  = [<span class="t-s">Python</span>, <span class="t-s">SQL</span>, <span class="t-s">C</span>, <span class="t-s">C++</span>, <span class="t-s">JS</span>, <span class="t-s">TS</span>]
 système   = <span class="t-s">"Linux"</span>
 diplômes  = [<span class="t-s">PSC1</span>, <span class="t-s">BIA</span> ✈]
-certifs   = [<span class="t-s">HackerRank Python</span>, <span class="t-s">SQL</span>]
+certifs   = [<span class="t-s">HackerRank Python</span>, <span class="t-s">SQL</span>, <span class="t-s">Claude Academy ×6</span>]
 <span class="t-p">noe@epitech</span>:~$ <span class="t-k">make</span> avenir<span class="blink">_</span></pre>
     </div>
   </div>
@@ -438,6 +452,22 @@ certifs   = [<span class="t-s">HackerRank Python</span>, <span class="t-s">SQL</
             <li>Fonctions d'agrégation</li>
           </ul>
           <a class="cert-link" href="https://www.hackerrank.com/certificates/f041ec6ff723" target="_blank" rel="noopener">Voir le certificat →</a>
+        </div>
+      </div>
+      <div class="card cert orange wide reveal">
+        <div class="badge"><span class="mono">AI</span></div>
+        <div>
+          <h3>Claude Academy · 6 badges</h3>
+          <div class="full">Anthropic · formations sur l'IA Claude · novembre 2026 · vérifiés</div>
+          <p>Six parcours terminés pour apprendre à bien utiliser l'IA, coder avec elle et utiliser son API.</p>
+          <div class="ai-badges">
+            <a href="https://academy.claude.com/verify/a137af83428d3ed13faeeeda9d5023ea" target="_blank" rel="noopener"><b>Claude 101</b><span>Bases de l'assistant Claude</span></a>
+            <a href="https://academy.claude.com/verify/16df2bbd7b2f37576da31b1ff5a1653b" target="_blank" rel="noopener"><b>Claude Code 101</b><span>Coder avec l'IA dans le terminal</span></a>
+            <a href="https://academy.claude.com/verify/e5f7a8e40c59dff602390e634952df93" target="_blank" rel="noopener"><b>Claude Code in Action</b><span>Claude Code sur de vrais projets</span></a>
+            <a href="https://academy.claude.com/verify/7a08c4d4a9495423cd56cf916453eff0" target="_blank" rel="noopener"><b>Claude Platform 101</b><span>API et plateforme développeur</span></a>
+            <a href="https://academy.claude.com/verify/59dba133c0b5774eec3ffd29385a88a0" target="_blank" rel="noopener"><b>AI Fluency for Students</b><span>Utiliser l'IA de façon efficace et responsable</span></a>
+            <a href="https://academy.claude.com/verify/c881e13e4f89e4b0549945bd4c3b422a" target="_blank" rel="noopener"><b>AI Fluency for Builders</b><span>Construire des projets avec l'IA</span></a>
+          </div>
         </div>
       </div>
     </div>
