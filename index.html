@@ -7,6 +7,7 @@
 <meta name="description" content="Portfolio de Noé Bouisson, étudiant en 1ʳᵉ année à Epitech : compétences, projets, formation et diplômes.">
 <meta property="og:title" content="Noé Bouisson — Portfolio">
 <meta property="og:description" content="Étudiant à Epitech · Python, SQL, C, Linux, Web · Certifié HackerRank · PSC1 · BIA">
+<meta property="og:image" content="https://noebouisson.github.io/photo.jpg">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +77,10 @@
   }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
   .logo { font-family: "JetBrains Mono", monospace; font-weight: 600; color: var(--text); }
-  .logo span { color: var(--accent); }
+  .logo .name span { color: var(--accent); }
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .logo:hover { text-decoration: none; }
+  .logo img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--accent); }
   .nav-links { display: flex; gap: 22px; align-items: center; }
   .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; }
   .nav-links a:hover { color: var(--text); text-decoration: none; }
@@ -235,7 +239,7 @@
 
 <nav>
   <div class="wrap">
-    <a href="#" class="logo">noe<span>.</span>bouisson</a>
+    <a href="#" class="logo"><img src="photo.jpg" alt="" width="32" height="32"><span class="name">noe<span>.</span>bouisson</span></a>
     <div class="nav-links">
       <a href="#competences">Compétences</a>
       <a href="#projets">Projets</a>
