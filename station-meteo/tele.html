@@ -11,12 +11,63 @@ html{font-size:1vw}
 @media(min-aspect-ratio:16/9){html{font-size:1.7778vh}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:#d5f0fb;color:#10243a;font-family:"Atkinson Hyperlegible",Verdana,sans-serif;line-height:1.1;cursor:none}
-#ciel{position:absolute;top:0;left:0;width:100%;height:100%}
-#sol{position:absolute;left:0;right:0;bottom:0;height:25%;background:#fff}
+body{background:#d5f0fb;color:#10243a;font-family:"Atkinson Hyperlegible",Verdana,sans-serif;line-height:1.1;cursor:none;transition:color 3s}
+body.actif{cursor:auto}
+.ciel{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;transition:opacity 4s}
+#cj{background:linear-gradient(#58b4ec,#d5f0fb 68%);opacity:1}
+#cs{background:linear-gradient(#ee8f7a,#ffc48a 40%,#ffe9c2 68%)}
+#cn{background:linear-gradient(#0a1830,#2c5685 68%)}
+#co{background:#000}
+.soir #cs,.nuit #cn,.noir #co{opacity:1}
+#sol{position:absolute;left:0;right:0;bottom:0;height:25%;background:#fff;transition:background 3s}
 #scene{position:absolute;left:50%;top:50%;width:100rem;height:56.25rem;margin:-28.125rem 0 0 -50rem}
-#scene>svg{position:absolute;left:0;top:0;width:100rem;height:38.5rem;overflow:visible}
-#infos{position:absolute;left:0;top:0;width:100%;height:100%}
+#scene>div,#scene>svg,#nuages svg,#etoiles i,#lucioles i,#oiseaux svg{position:absolute}
+.jourseul,.nuitseul{transition:opacity 4s}
+.nuitseul,.nuit .jourseul{opacity:0}.nuit .nuitseul{opacity:1}
+
+/* Soleil et lune */
+#soleil,#lune{left:80.75rem;top:.1rem;width:16rem;height:16rem}
+#soleil svg,#lune svg{position:absolute;left:0;top:0;width:100%;height:100%}
+#nuages svg,#oiseaux,#filante,.arbre,#helice,#rayons,.halo,#lucioles i{will-change:transform}
+#rayons{animation:tourner 120s linear infinite}
+.soir #soleil{top:9rem}
+.soir #disque{fill:#ff7a4d}.soir #rayons{opacity:.6}
+.halo{animation:respirer 7s ease-in-out infinite}
+.noir #lune{opacity:.75}
+
+/* Etoiles, etoile filante, lucioles */
+#etoiles,#lucioles{left:0;top:0;width:100rem;height:38rem}
+#etoiles i{border-radius:50%;background:#f4f1dc;animation:briller 5s ease-in-out infinite}
+#filante{left:20rem;top:3rem;width:14rem;height:.22rem;border-radius:1rem;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);opacity:0;animation:filer 37s linear infinite 6s}
+#lucioles i{width:.5rem;height:.5rem;border-radius:50%;background:#ffe27a;box-shadow:0 0 1.2rem .4rem rgba(255,226,122,.55);opacity:0;animation:voler 11s ease-in-out infinite}
+
+/* Nuages et oiseaux */
+#nuages{left:0;top:0;width:100rem;height:30rem}
+#nuages svg{left:0;fill:#fff;animation:passer 170s linear infinite;transition:fill 3s}
+.soir #nuages svg{fill:#fff1e0}.nuit #nuages svg{fill:#3d5d83}.noir #nuages svg{fill:#14181d}
+#oiseaux{left:0;top:7rem;width:10rem;height:6rem;animation:migrer 75s linear infinite 4s;transform:translateX(-20rem)}
+#oiseaux svg{fill:none;stroke:#28435e;stroke-width:3;stroke-linecap:round;animation:battre .9s ease-in-out infinite}
+
+/* Paysage */
+#collines{left:0;top:0;width:100rem;height:38.5rem;overflow:visible}
+#collines path{transition:fill 3s}
+.h1{fill:#bfe3c6}.h2{fill:#8fcb9c}.h3{fill:#5fb573}
+.soir .h1{fill:#f3c08f}.soir .h2{fill:#b5a868}.soir .h3{fill:#6f9a5a}
+.nuit .h1{fill:#2a5a78}.nuit .h2{fill:#23506a}.nuit .h3{fill:#1b4354}
+.noir .h1{fill:#080b0e}.noir .h2{fill:#0c1115}.noir .h3{fill:#11181d}
+.arbre{width:6rem;height:9rem;transform-origin:50% 100%;animation:plier 7s ease-in-out infinite}
+.arbre svg{width:100%;height:100%}
+.feuille{fill:#2f8f55;transition:fill 3s}.ombre{fill:#257646;transition:fill 3s}.tronc{fill:#7a4e2d}
+.soir .feuille{fill:#5d8a45}.soir .ombre{fill:#47703a}
+.nuit .feuille{fill:#17404a}.nuit .ombre{fill:#12343d}.nuit .tronc{fill:#3a2c22}
+.noir .feuille{fill:#141c20}.noir .ombre{fill:#0f1518}.noir .tronc{fill:#14100d}
+#station{left:82rem;top:12.4rem;width:15rem;height:25.3rem;transition:opacity 3s}
+#station>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.noir #station{opacity:.62}
+#helice{position:absolute;left:4.2rem;top:.1rem;width:6rem;height:1.6rem;animation:helice 2.6s linear infinite}
+
+/* Textes */
+#infos{left:0;top:0;width:100%;height:100%}
 #infos>div{position:absolute}
 #heure{left:4rem;top:2.6rem;font-size:5rem;font-weight:700}
 #date{left:19rem;top:4.5rem;font-size:2.6rem}
@@ -27,40 +78,80 @@ body{background:#d5f0fb;color:#10243a;font-family:"Atkinson Hyperlegible",Verdan
 #etat.vieux{padding:.5rem 1.2rem;border-radius:1rem;background:#ffd43b;color:#10243a;font-weight:700}
 .stat{left:55.5rem;font-size:2.4rem;white-space:nowrap}
 .stat b{display:block;font-size:5rem}
-#bas{position:absolute;left:0;top:38.5rem;width:100%;height:17.75rem;padding:1.8rem 4rem 0;background:#fff;display:-webkit-flex;display:flex}
+#mode{position:absolute;left:57rem;top:3rem;padding:.8rem 1.8rem;border:.2rem solid currentColor;border-radius:4rem;background:rgba(255,255,255,.35);color:inherit;font:700 1.9rem "Atkinson Hyperlegible",Verdana,sans-serif;cursor:pointer;opacity:0;transition:opacity .6s}
+.nuit #mode{background:rgba(0,0,0,.45)}
+.actif #mode{opacity:1}
+#mode:focus{outline:.35rem solid #ffd43b;outline-offset:.3rem}
+
+/* Courbes */
+#bas{left:0;top:38.5rem;width:100%;height:17.75rem;padding:1.8rem 4rem 0;background:#fff;display:-webkit-flex;display:flex;transition:background 3s}
 #bas>div{width:28.8rem;margin-right:2.8rem}
 #bas>div:last-child{margin-right:0}
 h2{margin:0;font-size:2.1rem}
 h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-radius:50%}
 #bas p{margin:.4rem 0 .5rem;font-size:1.8rem;color:#4a5d70}
-#bas svg{display:block;width:28.8rem;height:9.4rem}
+#bas svg{display:block;width:28.8rem;height:9.4rem;overflow:visible}
 #bas text{font-size:1.5rem;fill:#4a5d70}
 #bas line{stroke:#d7e0e8}
+#bas .bout{animation:briller 2.6s ease-in-out infinite}
 .nuit{background:#2c5685;color:#f2f7fc}
 .nuit #bas,.nuit #sol{background:#12263c}
 .nuit #bas p{color:#b4c5d6}.nuit #bas text{fill:#b4c5d6}.nuit #bas line{stroke:#2c435c}
-.n{display:none}.nuit .n{display:inline}.nuit .j{display:none}
+.noir{background:#000;color:#dfe5ea}
+.noir #bas,.noir #sol{background:#000}
+.noir #bas p{color:#98a3ad}.noir #bas text{fill:#98a3ad}.noir #bas line{stroke:#262c32}
+
+@keyframes tourner{to{transform:rotate(360deg)}}
+@keyframes respirer{50%{transform:scale(1.12);opacity:.65}}
+@keyframes briller{50%{opacity:.25}}
+@keyframes filer{0%{opacity:0;transform:rotate(18deg) translateX(0)}.4%{opacity:1}2.6%{opacity:0;transform:rotate(18deg) translateX(46rem)}100%{opacity:0;transform:rotate(18deg) translateX(46rem)}}
+@keyframes voler{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}50%{opacity:.15;transform:translate(3rem,-2.4rem)}75%{opacity:.9}100%{opacity:0;transform:translate(-1.5rem,-3.4rem)}}
+@keyframes passer{from{transform:translateX(-30rem)}to{transform:translateX(120rem)}}
+@keyframes migrer{0%{transform:translate(-20rem,4rem)}45%{transform:translate(125rem,-3rem)}100%{transform:translate(125rem,-3rem)}}
+@keyframes battre{50%{transform:scaleY(.35)}}
+@keyframes plier{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.8deg)}}
+@keyframes helice{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+/* Télé peu puissante : on garde seulement nuages, oiseaux, hélice et étoile filante */
+.leger .halo,.leger #rayons,.leger .arbre,.leger #etoiles i,.leger #lucioles i,.leger #bas .bout{animation:none}
+.leger .ciel{transition:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg id="ciel" preserveAspectRatio="none" viewBox="0 0 10 10" aria-hidden="true"><defs>
-<linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b4ec"/><stop offset=".7" stop-color="#d5f0fb"/></linearGradient>
-<linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1830"/><stop offset=".7" stop-color="#2c5685"/></linearGradient></defs>
-<path class="j" d="M0 0H10V10H0z" fill="url(#gj)"/><path class="n" d="M0 0H10V10H0z" fill="url(#gn)"/></svg>
+<div class="ciel" id="cj"></div><div class="ciel" id="cs"></div><div class="ciel" id="cn"></div><div class="ciel" id="co"></div>
 <div id="sol"></div>
 <div id="scene">
-<svg viewBox="0 0 1600 616" aria-hidden="true">
-<g class="j"><circle cx="1420" cy="130" r="66" fill="#ffd43b"/><path d="M1080 190a30 30 0 0 1 7-59 46 46 0 0 1 86-12 37 37 0 0 1 55 33 19 19 0 0 1-4 38z" fill="#fff"/>
-<path d="M-900 560Q250 470 640 545T1300 500T2500 530V640H-900z" fill="#a9d8b4"/><path d="M-900 600Q500 520 900 580T1600 555T2500 580V640H-900z" fill="#5fb573"/></g>
-<g class="n"><circle cx="1420" cy="130" r="66" fill="#f4f1dc"/><g fill="#f4f1dc"><circle cx="1130" cy="70" r="4"/><circle cx="1260" cy="150" r="3"/><circle cx="1540" cy="60" r="4"/><circle cx="930" cy="40" r="3"/><circle cx="1520" cy="230" r="3"/></g>
-<path d="M-900 560Q250 470 640 545T1300 500T2500 530V640H-900z" fill="#23506a"/><path d="M-900 600Q500 520 900 580T1600 555T2500 580V640H-900z" fill="#1b4354"/></g>
-<g transform="translate(50 0)"><ellipse cx="1392" cy="588" rx="110" ry="10" fill="#0a1830" opacity=".25"/>
-<path d="M1333 420 1312 584M1433 420 1454 584M1322 500H1444" stroke="#8c5a35" stroke-width="12" stroke-linecap="round"/>
-<path d="M1300 300H1466V430H1300z" fill="#fff"/><path d="M1424 300H1466V430H1424z" fill="#c9d6e2"/>
-<path d="M1313 319H1412M1313 338H1412M1313 357H1412M1313 376H1412M1313 395H1412M1313 414H1412" stroke="#9db0c2" stroke-width="7"/>
-<path d="M1435 319H1457M1435 338H1457M1435 357H1457M1435 376H1457M1435 395H1457M1435 414H1457" stroke="#8399ae" stroke-width="7"/>
-<path d="M1282 302 1309 268H1457L1484 302z" fill="#e4572e"/><path d="M1282 302H1484V312H1282z" fill="#ad3b1b"/></g>
-</svg>
+<div id="etoiles" class="nuitseul"></div>
+<div id="filante-c" class="nuitseul" style="left:0;top:0"><div id="filante" style="position:absolute"></div></div>
+<div id="soleil" class="jourseul">
+<svg id="rayons" viewBox="0 0 200 200"><g stroke="#ffd43b" stroke-width="7" stroke-linecap="round" opacity=".75"><path d="M100 14V30M100 170V186M14 100H30M170 100H186M39 39 50.5 50.5M149.5 149.5 161 161M161 39 149.5 50.5M50.5 149.5 39 161"/></g></svg>
+<svg class="halo" viewBox="0 0 200 200"><circle cx="100" cy="100" r="64" fill="#fff3b8" opacity=".4"/></svg>
+<svg viewBox="0 0 200 200"><circle id="disque" cx="100" cy="100" r="50" fill="#ffd43b"/></svg></div>
+<div id="lune" class="nuitseul">
+<svg class="halo" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#f4f1dc" opacity=".07"/><circle cx="100" cy="100" r="66" fill="#f4f1dc" opacity=".1"/></svg>
+<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="50" fill="#f4f1dc"/><g fill="#d9d3b4"><circle cx="84" cy="86" r="10"/><circle cx="118" cy="108" r="13"/><circle cx="92" cy="124" r="7"/><circle cx="116" cy="74" r="5"/></g></svg></div>
+<div id="nuages"></div>
+<div id="oiseaux-c" class="jourseul" style="left:0;top:0"><div id="oiseaux" style="position:absolute">
+<svg viewBox="0 0 60 30" style="left:0;top:2rem;width:3rem"><path d="M4 8Q18 2 30 18Q42 2 56 8"/></svg>
+<svg viewBox="0 0 60 30" style="left:3.6rem;top:.4rem;width:2.4rem;animation-delay:-.3s"><path d="M4 8Q18 2 30 18Q42 2 56 8"/></svg>
+<svg viewBox="0 0 60 30" style="left:4.4rem;top:3.6rem;width:2.1rem;animation-delay:-.6s"><path d="M4 8Q18 2 30 18Q42 2 56 8"/></svg></div></div>
+<svg id="collines" viewBox="0 0 1600 616" aria-hidden="true">
+<path class="h1" d="M-900 520Q-100 440 360 505T1000 470T1700 480T2500 500V640H-900z"/>
+<path class="h2" d="M-900 560Q250 480 640 550T1300 505T2500 530V640H-900z"/>
+<path class="h3" d="M-900 600Q500 530 900 582T1600 555T2500 580V640H-900z"/></svg>
+<div class="arbre" style="left:46rem;top:26.6rem"><svg viewBox="0 0 120 180"><path class="tronc" d="M54 100H66V180H54z"/><path class="feuille" d="M60 8C96 8 108 44 100 72C114 104 92 130 60 130S6 104 20 72C12 44 24 8 60 8z"/><path class="ombre" d="M60 8C96 8 108 44 100 72C114 104 92 130 60 130C84 104 84 40 60 8z"/></svg></div>
+<div class="arbre" style="left:51.2rem;top:29.4rem;width:4.4rem;height:6.6rem;animation-delay:-3s"><svg viewBox="0 0 120 180"><path class="tronc" d="M54 100H66V180H54z"/><path class="feuille" d="M60 8C96 8 108 44 100 72C114 104 92 130 60 130S6 104 20 72C12 44 24 8 60 8z"/><path class="ombre" d="M60 8C96 8 108 44 100 72C114 104 92 130 60 130C84 104 84 40 60 8z"/></svg></div>
+<div class="arbre" style="left:40.6rem;top:28.2rem;width:4.8rem;height:7.2rem;animation-delay:-5s"><svg viewBox="0 0 120 180"><path class="tronc" d="M54 130H66V180H54z"/><path class="feuille" d="M60 4 88 58H76L100 100H84L110 146H10L36 100H20L44 58H32z"/><path class="ombre" d="M60 4 88 58H76L100 100H84L110 146H60z"/></svg></div>
+<div id="station"><svg viewBox="0 0 240 405">
+<ellipse cx="120" cy="392" rx="112" ry="10" fill="#0a1830" opacity=".25"/>
+<path d="M61 224 40 388M161 224 182 388M50 304H172" stroke="#8c5a35" stroke-width="12" stroke-linecap="round"/>
+<path d="M115 16V74" stroke="#5b6b7a" stroke-width="5"/>
+<path d="M28 104H194V234H28z" fill="#fff"/><path d="M152 104H194V234H152z" fill="#c9d6e2"/>
+<path d="M41 123H140M41 142H140M41 161H140M41 180H140M41 199H140M41 218H140" stroke="#9db0c2" stroke-width="7"/>
+<path d="M163 123H185M163 142H185M163 161H185M163 180H185M163 199H185M163 218H185" stroke="#8399ae" stroke-width="7"/>
+<path d="M10 106 37 72H185L212 106z" fill="#e4572e"/><path d="M10 106H212V116H10z" fill="#ad3b1b"/></svg>
+<svg id="helice" viewBox="0 0 96 26" style="left:4.2rem;top:.2rem;width:6rem;height:1.6rem"><path d="M14 13H82" stroke="#5b6b7a" stroke-width="4"/><path d="M20 3A10 10 0 0 0 20 23zM76 3A10 10 0 0 1 76 23z" fill="#e4572e"/><circle cx="48" cy="13" r="5" fill="#5b6b7a"/></svg></div>
+<div id="lucioles" class="nuitseul"></div>
 <div id="bas">
 <div><h2><i style="background:#e05a22"></i>Température</h2><p id="mt">&nbsp;</p><svg id="gt"></svg></div>
 <div><h2><i style="background:#3585da"></i>Humidité</h2><p id="mh">&nbsp;</p><svg id="gh"></svg></div>
@@ -72,11 +163,15 @@ h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-r
 <div id="etat">Chargement…</div>
 <div class="stat" style="top:13.4rem">Humidité<b id="hum">–</b></div>
 <div class="stat" style="top:23.4rem">Pression<b id="pres">–</b><span id="tend"></span></div>
+<button id="mode" type="button">Version noire</button>
 </div>
 </div>
 <script>
 (function(){
-var CANAL='3632753', H=36e5, J=24*H, NB='\u00a0', points=[], erreur='', decal=0, ouvert=Date.now();
+var CANAL='3632753', H=36e5, J=24*H, NB='\u00a0', points=[], erreur='', decal=0, ouvert=Date.now(), noir=false, actif=false, leger=false, decor='', minuteur=0;
+// ?heure=13 dans l'adresse montre le decor de 13 h
+var essai=/[?&]heure=([\d.]+)/.exec(location.search);essai=essai?parseFloat(essai[1]):null;
+try{noir=localStorage.getItem('tele-noir')==='1'}catch(e){}
 var M=[{k:'t',f:'field1',u:'°C',d:1,c:'#e05a22',min:2},{k:'h',f:'field2',u:'%',d:0,c:'#3585da',min:10},{k:'p',f:'field3',u:'hPa',d:1,c:'#8a66de',min:4}];
 var JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'], MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 function $(i){return document.getElementById(i)}
@@ -85,10 +180,30 @@ function hm(t){var d=new Date(t);return d.getHours()+NB+'h'+NB+('0'+d.getMinutes
 function dernier(k,avant,apres){for(var i=points.length-1;i>=0;i--){var e=points[i];if(e.x<apres)break;if(e.x<=avant&&e[k]!==null)return e[k]}return null}
 
 function horloge(){
-  var d=new Date(), h=d.getHours(), m=d.getMonth(), ete=m>2&&m<9;
+  var d=new Date(), h=d.getHours(), m=d.getMonth();
   $('heure').textContent=('0'+h).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
   $('date').textContent=JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[m];
-  document.body.className=h>=(ete?7:8)&&h<(ete?21:18)?'':'nuit';
+  // Lever et coucher du soleil approximatifs, selon le mois
+  var lever=[8.2,7.7,6.9,6.9,6.2,6,6.2,6.7,7.3,7.9,7.6,8.1][m], coucher=[17.5,18.2,18.9,20.5,21.1,21.5,21.3,20.7,19.7,18.8,17.3,17.1][m];
+  var t=essai===null?h+d.getMinutes()/60:essai, jour=t>=lever-.3&&t<coucher+.3, doux=jour&&(t<lever+.7||t>coucher-.8);
+  decor=noir?'nuit noir':!jour?'nuit':doux?'soir':'';
+  habiller();
+}
+function habiller(){document.body.className=decor+(actif?' actif':'')+(leger?' leger':'')}
+// Le bouton apparait quand on bouge la souris ou qu'on touche la telecommande
+function reveiller(){actif=true;habiller();clearTimeout(minuteur);minuteur=setTimeout(function(){actif=false;habiller()},8e3)}
+function changerMode(){
+  noir=!noir;try{localStorage.setItem('tele-noir',noir?'1':'')}catch(e){}
+  $('mode').textContent=noir?'Version couleur':'Version noire';horloge();reveiller();
+}
+function decorer(){
+  var i,s='',N=[[9,5.2,10],[24,3.1,-90],[15,9.5,-140],[7,1.5,-40]];
+  for(i=0;i<N.length;i++)s+='<svg viewBox="0 0 150 80" style="top:'+(N[i][1]-1)+'rem;width:'+N[i][0]+'rem;opacity:'+[.85,.95,.7,.6][i]+';animation-duration:'+[190,240,160,210][i]+'s;animation-delay:'+(N[i][2]-60)+'s"><path d="M30 76a30 30 0 0 1 7-59 46 46 0 0 1 66-2 37 37 0 0 1 30 23 19 19 0 0 1-4 38z"/></svg>';
+  $('nuages').innerHTML=s;s='';
+  for(i=0;i<34;i++){var g=i%5?.28:.5;s+='<i style="left:'+(i*37.7%98+1)+'rem;top:'+(i*i*3.7%29+1)+'rem;width:'+g+'rem;height:'+g+'rem;animation-delay:-'+(i*1.7%5)+'s;animation-duration:'+(4+i%4)+'s"></i>'}
+  $('etoiles').innerHTML=s;s='';
+  for(i=0;i<9;i++)s+='<i style="left:'+(6+i*9.3)+'rem;top:'+(33+i*i*1.9%4)+'rem;animation-delay:-'+(i*3.1%11)+'s;animation-duration:'+(9+i%4*2)+'s"></i>';
+  $('lucioles').innerHTML=s;
 }
 function afficher(){
   var fin=points[points.length-1], E=$('etat');
@@ -127,7 +242,9 @@ function tracer(m){
     bout=[];
   }
   for(i=0;i<pts.length;i++){if(bout.length&&pts[i].x-bout[bout.length-1].x>trou)fermer();bout.push(pts[i])}
-  fermer();svg.innerHTML=s;
+  fermer();
+  var z=pts[pts.length-1];s+='<circle class="bout" cx="'+X(z.x)+'" cy="'+Y(z[m.k])+'" r="'+(.6*r)+'" fill="'+m.c+'"/>';
+  svg.innerHTML=s;
 }
 function tout(){afficher();for(var i=0;i<M.length;i++)tracer(M[i])}
 function charger(){
@@ -148,7 +265,16 @@ function charger(){
   q.onerror=q.ontimeout=function(){erreur='Pas de connexion internet';tout()};
   q.send();
 }
+decorer();$('mode').textContent=noir?'Version couleur':'Version noire';
+$('mode').onclick=changerMode;$('mode').focus();
+document.onmousemove=document.onkeydown=document.ontouchstart=reveiller;reveiller();
 horloge();setInterval(horloge,5e3);
+// Compte les images par seconde : trop peu, on allege les animations
+setTimeout(function(){
+  if(document.hidden||!window.requestAnimationFrame)return;
+  var n=0, debut=Date.now();
+  (function image(){n++;if(Date.now()-debut<4e3)return requestAnimationFrame(image);if(!document.hidden&&n/4<18){leger=true;habiller()}})();
+},8e3);
 charger();setInterval(function(){
   charger();
   // Bouge de quelques pixels pour ne pas marquer la dalle
