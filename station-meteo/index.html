@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station météo</title>
+<meta name="description" content="Température, humidité et pression mesurées par ma station météo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f2135);--panel:light-dark(#fff,#14283f);--ink:light-dark(#10243a,#f2f7fc);--soft:light-dark(#4a5d70,#b4c5d6);
+--line:light-dark(#d7e0e8,#2c435c);--sky1:light-dark(#58b4ec,#0a1830);--sky2:light-dark(#d5f0fb,#2c5685);
+--sun:light-dark(#ffd43b,#f4f1dc);--cloud:light-dark(#fff,#48688c);--h1:light-dark(#a9d8b4,#23506a);--h2:light-dark(#5fb573,#1b4354);--h3:light-dark(#2f8f55,#12313c);
+--steps:light-dark(#ffd43b,#1b3d5e);
+--temp:light-dark(#d9480f,#e8693a);--hum:light-dark(#1f78d1,#3d8fe0);--pres:light-dark(#7a4fd0,#9575e6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+.band{padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;min-height:min(680px,88vh);padding-block:22px 40px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:20px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--panel);font-weight:700;cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hum);outline-offset:3px}
+h1{margin-top:clamp(28px,6vh,64px);font-size:clamp(26px,3.4vw,38px);line-height:1.1}
+#temp{display:block;font-size:clamp(84px,14vw,168px);line-height:1;letter-spacing:-.03em}
+.now{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:14px}
+.now dt{font-size:16px}.now dd{font-size:30px;font-weight:700;line-height:1.2}
+.now small{display:block;font-size:15px;font-weight:400}
+#etat{margin-top:18px;font-size:16px}
+#exemple{align-self:flex-start;margin-top:16px;padding:8px 14px;border-radius:10px;background:var(--panel);font-size:16px}
+[hidden]{display:none!important}
+.courbes{padding-block:clamp(32px,5vw,64px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1}
+.periode{display:flex;flex-wrap:wrap;gap:8px}
+.periode [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.graphs article:first-child{grid-column:1/-1}
+h3{font-size:22px;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.mm{color:var(--soft);font-size:16px}
+.plot{position:relative;margin-top:10px}
+.plot svg{display:block;width:100%;height:240px;touch-action:pan-y}
+article:first-child .plot svg{height:300px}
+.plot text{fill:var(--soft);font-size:14px}
+.tip{position:absolute;top:0;pointer-events:none;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:15px;white-space:nowrap}
+.vide{padding:40px 0;color:var(--soft)}
+details{margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.steps{background:var(--steps);padding-block:clamp(32px,5vw,64px)}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:24px}
+.steps strong{display:block;font-size:22px}
+footer{padding-block:28px;color:var(--soft)}
+dialog{width:min(480px,calc(100vw - 32px));border:0;border-radius:18px;padding:26px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#0a1830b3}
+dialog h2{font-size:28px}
+label{display:block;margin-top:18px;font-weight:700}
+input{width:100%;min-height:48px;margin-top:6px;padding:8px 12px;border:2px solid var(--soft);border-radius:10px;background:var(--bg)}
+.aide{font-size:16px;color:var(--soft);margin-top:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions [type=submit]{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.graphs,.steps ol{grid-template-columns:minmax(0,1fr)}.hero>svg{top:auto;height:300px}.hero .in{min-height:700px;padding-bottom:280px}th,td{font-size:15px;padding-inline:3px}}
+</style>
+</head>
+<body>
+<header class="hero band">
+<svg viewBox="0 0 1200 680" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<circle cx="1000" cy="172" r="58" fill="var(--sun)"/>
+<g fill="var(--cloud)"><path d="M700 210a34 34 0 0 1 8-67 52 52 0 0 1 98-14 42 42 0 0 1 62 38 22 22 0 0 1-4 43z"/><path d="M1040 285a24 24 0 0 1 5-47 38 38 0 0 1 72-8 30 30 0 0 1 40 28 14 14 0 0 1-5 27z" opacity=".8"/></g>
+<path d="M0 520Q180 430 400 490T800 440T1200 460V680H0z" fill="var(--h1)"/>
+<path d="M0 590Q260 490 560 560T1200 510V680H0z" fill="var(--h2)"/>
+<path d="M0 650Q400 570 760 610T1200 590V680H0z" fill="var(--h3)"/>
+<ellipse cx="985" cy="628" rx="120" ry="12" fill="#0a1830" opacity=".25"/>
+<g stroke="#8c5a35" stroke-width="13" stroke-linecap="round"><path d="M920 460 898 626M1030 460 1052 626"/><path d="M909 545H1041" stroke-width="9"/></g>
+<path d="M885 330H1065V470H885z" fill="#fff"/><path d="M1020 330H1065V470H1020z" fill="#c9d6e2"/>
+<path d="M899 350H1008M899 370H1008M899 390H1008M899 410H1008M899 430H1008M899 450H1008" stroke="#9db0c2" stroke-width="7"/>
+<path d="M1032 350H1055M1032 370H1055M1032 390H1055M1032 410H1055M1032 430H1055M1032 450H1055" stroke="#8399ae" stroke-width="7"/>
+<path d="M866 332 895 296H1055L1084 332z" fill="#e4572e"/><path d="M866 332H1084V342H866z" fill="#ad3b1b"/>
+</svg>
+<div class="in">
+<div class="top"><span>Station météo</span><button id="regler" type="button">Réglages</button></div>
+<h1>En ce moment, il fait <span id="temp">–</span></h1>
+<dl class="now"><div><dt>Humidité</dt><dd id="hum">–</dd></div><div><dt>Pression</dt><dd><span id="pres">–</span><small id="tend"></small></dd></div></dl>
+<p id="etat" role="status">Chargement…</p>
+<p id="exemple" hidden><strong>Données d'exemple.</strong> Ouvre Réglages pour voir ta station.</p>
+</div>
+</header>
+<main>
+<section class="courbes band"><div class="in">
+<div class="head"><h2>Les courbes</h2><div class="periode" role="group" aria-label="Période">
+<button type="button" data-j="1" aria-pressed="true">24 heures</button><button type="button" data-j="7" aria-pressed="false">7 jours</button><button type="button" data-j="30" aria-pressed="false">30 jours</button></div></div>
+<div class="graphs" id="graphs"></div>
+<details><summary>Voir les chiffres</summary><table><thead><tr><th>Quand</th><th>Temp.</th><th>Humidité</th><th>Pression</th></tr></thead><tbody id="lignes"></tbody></table></details>
+</div></section>
+<section class="steps band"><div class="in"><h2>Comment ça marche</h2><ol>
+<li><strong>La station mesure</strong>Deux capteurs lisent la température, l'humidité et la pression.</li>
+<li><strong>Elle envoie</strong>Une petite carte ESP8266 envoie les chiffres par le Wi-Fi.</li>
+<li><strong>Tu regardes</strong>ThingSpeak garde les mesures. Cette page les affiche.</li>
+</ol></div></section>
+</main>
+<footer class="band"><div class="in">Station météo faite maison. Mesures gardées par ThingSpeak.</div></footer>
+<dialog id="dlg" aria-labelledby="dlgT"><form id="form">
+<h2 id="dlgT">Relier ta station</h2>
+<label for="canal">Channel ID</label><input id="canal" inputmode="numeric" pattern="[0-9]+" autocomplete="off">
+<p class="aide">Le numéro affiché en haut de ton channel.</p>
+<label for="cle">Read API Key</label><input id="cle" type="password" autocomplete="off">
+<p class="aide">La clé de <strong>lecture</strong>, pas la Write. Laisse vide si ton channel est public. Elle reste sur cet appareil.</p>
+<div class="actions"><button type="submit">Enregistrer</button><button type="button" id="demo">Voir l'exemple</button><button type="button" id="fermer">Fermer</button></div>
+</form></dialog>
+<script>
+{
+const $=id=>document.getElementById(id), H=36e5, J=24*H;
+const M=[{k:'t',f:'field1',nom:'Température',u:'°C',d:1,c:'--temp',min:2},{k:'h',f:'field2',nom:'Humidité',u:'%',d:0,c:'--hum',min:10},{k:'p',f:'field3',nom:'Pression',u:'hPa',d:1,c:'--pres',min:4}];
+const nb=(v,d)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const val=(v,m)=>v==null?'–':nb(v,m.d)+'\u00a0'+m.u;
+const quand=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let conf={};try{conf=JSON.parse(localStorage.getItem('station')||'{}')}catch{}
+let jours=1, recent=[], serie=[], tour=0;
+
+function exemple(j){
+  const pas=j===1?10*6e4:j===7?H:4*H, fin=Date.now(), r=[];
+  for(let t=fin-j*J;t<=fin;t+=pas){
+    const d=t/J, s=Math.sin((new Date(t).getHours()+new Date(t).getMinutes()/60-9)/24*2*Math.PI);
+    r.push({x:t,t:9+4*s+1.5*Math.sin(d*1.7),h:Math.round(70-14*s+4*Math.sin(d*2.3)),p:1015+7*Math.sin(d*.9)});
+  }
+  return r;
+}
+async function lire(q){
+  const u=new URL(`https://api.thingspeak.com/channels/${conf.canal}/feeds.json`);
+  u.search=new URLSearchParams({...q,...(conf.cle&&{api_key:conf.cle})});
+  let r;try{r=await fetch(u,{cache:'no-store'})}catch{throw Error("Pas de connexion à ThingSpeak. Vérifie ton internet.")}
+  if(!r.ok)throw Error([400,401,403,404].includes(r.status)?'Channel introuvable, ou clé de lecture fausse. Ouvre Réglages.':`ThingSpeak ne répond pas bien (code ${r.status}).`);
+  const j=await r.json();
+  if(!Array.isArray(j?.feeds))throw Error('Channel introuvable, ou clé de lecture fausse. Ouvre Réglages.');
+  return j.feeds.map(e=>{const o={x:Date.parse(e.created_at)};for(const m of M){const v=parseFloat(e[m.f]);o[m.k]=Number.isFinite(v)?v:null}return o});
+}
+async function charger(){
+  const n=++tour, demo=!conf.canal;
+  $('exemple').hidden=!demo;
+  try{
+    let a,b;
+    if(demo){a=exemple(1);b=jours===1?a:exemple(jours)}
+    else{
+      [a,b]=await Promise.all([lire({results:1500}),jours===1?null:lire({days:jours,average:jours===7?60:240})]);
+      b??=a.filter(e=>e.x>=Date.now()-J);
+    }
+    if(n!==tour)return;
+    recent=a;serie=b;maintenant(demo);
+  }catch(e){if(n!==tour)return;$('etat').textContent=e.message}
+  dessiner();
+}
+function maintenant(demo){
+  const fin=recent.at(-1), age=fin?Date.now()-fin.x:0;
+  // Chaque capteur garde sa dernière valeur si elle a moins de 15 min de retard sur la dernière mesure
+  const der=k=>recent.findLast(e=>e[k]!=null&&fin.x-e.x<9e5)?.[k]??null;
+  $('temp').textContent=val(der('t'),M[0]);$('hum').textContent=val(der('h'),M[1]);$('pres').textContent=val(der('p'),M[2]);
+  const p=der('p'), av=fin&&recent.findLast(e=>e.p!=null&&e.x<=fin.x-3*H&&e.x>fin.x-4*H);
+  const d=p!=null&&av?p-av.p:null;
+  $('tend').textContent=d==null?'':d>1?'En hausse depuis 3 h':d<-1?'En baisse depuis 3 h':'Stable depuis 3 h';
+  const mn=Math.round(age/6e4);
+  $('etat').textContent=demo?'':!fin?"Aucune mesure reçue pour l'instant.":age>30*6e4?`Pas de nouvelle mesure depuis le ${quand(fin.x)}.`:mn<1?"Mesuré à l'instant":`Mesuré il y a ${mn} min`;
+}
+$('graphs').innerHTML=M.map(m=>`<article style="--c:var(${m.c})"><h3>${m.nom}</h3><p class="mm" id="mm-${m.k}"></p><div class="plot" id="pl-${m.k}"><svg id="sv-${m.k}" role="img" tabindex="0"></svg><div class="tip" hidden></div></div></article>`).join('');
+
+function pasRond(e){const b=10**Math.floor(Math.log10(e));return [1,2,5,10].map(x=>x*b).find(x=>x>=e)}
+function tracer(m){
+  const svg=$('sv-'+m.k), tip=svg.nextElementSibling, W=svg.clientWidth, Ht=svg.clientHeight;
+  const pts=serie.filter(e=>e[m.k]!=null);
+  tip.hidden=true;svg.onpointermove=svg.onpointerleave=svg.onkeydown=svg.onblur=null;
+  if(!W)return;
+  if(!pts.length){$('mm-'+m.k).textContent='';svg.setAttribute('aria-label',m.nom+' : aucune mesure');svg.innerHTML=`<text x="${W/2}" y="${Ht/2}" text-anchor="middle">Aucune mesure sur cette période</text>`;return}
+  let lo=Infinity,hi=-Infinity;for(const e of pts){lo=Math.min(lo,e[m.k]);hi=Math.max(hi,e[m.k])}
+  const resume=`De ${val(lo,m)} à ${val(hi,m)}`;
+  $('mm-'+m.k).textContent=resume;svg.setAttribute('aria-label',`${m.nom}. ${resume}. Flèches gauche et droite pour lire les valeurs.`);
+  const manque=Math.max(0,m.min-(hi-lo))/2, pas=pasRond((hi-lo+2*manque)/4), y0=Math.floor((lo-manque)/pas)*pas, y1=Math.ceil((hi+manque)/pas)*pas;
+  const G=52,R=10,T=14,B=30, x1=Date.now(), x0=x1-jours*J;
+  const X=t=>G+(t-x0)/(x1-x0)*(W-G-R), Y=v=>T+(y1-v)/(y1-y0)*(Ht-T-B);
+  let s='';
+  for(let v=y0;v<=y1+pas/2;v+=pas)s+=`<line x1="${G}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${G-8}" y="${Y(v)+5}" text-anchor="end">${nb(v,pas<1?1:0)}</text>`;
+  const nT=W<480?3:jours===7?7:6, pT=jours===1?[3,6,12].find(h=>24/h<=nT+1)*H:Math.ceil(jours/nT)*J;
+  const d0=new Date(x0);d0.setHours(0,0,0,0);
+  for(let i=0;;i++){
+    const d=new Date(d0);if(jours===1)d.setHours(i*pT/H);else d.setDate(d.getDate()+i*pT/J);
+    if(+d>x1)break;const x=X(+d);if(x<G+18||x>W-R-22)continue;
+    s+=`<text x="${x}" y="${Ht-6}" text-anchor="middle">${jours===1?d.getHours()+' h':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</text>`;
+  }
+  // Un trou dans les mesures coupe la courbe
+  const ec=pts.slice(1).map((e,i)=>e.x-pts[i].x).sort((a,b)=>a-b), trou=Math.max(15*6e4,(ec[ec.length>>1]||0)*3);
+  const bouts=[[pts[0]]];for(let i=1;i<pts.length;i++){if(pts[i].x-pts[i-1].x>trou)bouts.push([]);bouts.at(-1).push(pts[i])}
+  for(const b of bouts){
+    const l=b.map(e=>`${X(e.x).toFixed(1)} ${Y(e[m.k]).toFixed(1)}`).join('L');
+    if(b.length===1)s+=`<circle cx="${X(b[0].x)}" cy="${Y(b[0][m.k])}" r="4" fill="var(${m.c})"/>`;
+    else s+=`<path d="M${l}L${X(b.at(-1).x)} ${Ht-B}L${X(b[0].x)} ${Ht-B}z" fill="var(${m.c})" opacity=".12"/><path d="M${l}" fill="none" stroke="var(${m.c})" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  svg.innerHTML=s+`<g visibility="hidden"><line y1="${T}" y2="${Ht-B}" stroke="var(--ink)"/><circle r="6" fill="var(${m.c})" stroke="var(--panel)" stroke-width="2"/></g>`;
+  const cur=svg.lastElementChild;let idx=pts.length;
+  const montrer=i=>{
+    idx=Math.max(0,Math.min(pts.length-1,i));const e=pts[idx],x=X(e.x);
+    cur.setAttribute('visibility','visible');cur.firstChild.setAttribute('x1',x);cur.firstChild.setAttribute('x2',x);
+    cur.lastChild.setAttribute('cx',x);cur.lastChild.setAttribute('cy',Y(e[m.k]));
+    tip.textContent=`${val(e[m.k],m)}, ${quand(e.x)}`;tip.hidden=false;
+    tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x-tip.offsetWidth/2))+'px';
+  };
+  const cacher=()=>{cur.setAttribute('visibility','hidden');tip.hidden=true};
+  svg.onpointermove=ev=>{
+    const t=x0+(ev.clientX-svg.getBoundingClientRect().left-G)/(W-G-R)*(x1-x0);
+    let a=0,b=pts.length-1;while(b-a>1){const c=(a+b)>>1;pts[c].x<t?a=c:b=c}
+    montrer(Math.abs(pts[a].x-t)<Math.abs(pts[b].x-t)?a:b);
+  };
+  svg.onpointerleave=svg.onblur=cacher;
+  svg.onkeydown=ev=>{if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){ev.preventDefault();montrer(idx+(ev.key==='ArrowLeft'?-1:1))}else if(ev.key==='Escape')cacher()};
+}
+function dessiner(){
+  M.forEach(tracer);
+  const k=Math.max(1,Math.ceil(serie.length/24));
+  $('lignes').innerHTML=serie.filter((e,i)=>(serie.length-1-i)%k===0).reverse().map(e=>`<tr><td>${quand(e.x)}</td>${M.map(m=>`<td>${val(e[m.k],m)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="4">Aucune mesure sur cette période</td></tr>';
+}
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{
+  jours=+b.dataset.j;document.querySelectorAll('[data-j]').forEach(o=>o.setAttribute('aria-pressed',o===b));charger();
+});
+const garder=c=>{conf=c;try{localStorage.setItem('station',JSON.stringify(c))}catch{}recent=[];serie=[];for(const i of ['temp','hum','pres'])$(i).textContent='–';$('tend').textContent='';$('etat').textContent='Chargement…';$('dlg').close();charger()};
+$('regler').onclick=()=>{$('canal').value=conf.canal||'';$('cle').value=conf.cle||'';$('dlg').showModal()};
+$('fermer').onclick=()=>$('dlg').close();
+$('demo').onclick=()=>garder({});
+$('form').onsubmit=e=>{e.preventDefault();const canal=$('canal').value.trim();garder(canal?{canal,cle:$('cle').value.trim()}:{})};
+const ro=new ResizeObserver(()=>M.forEach(tracer));ro.observe($('graphs'));
+charger();setInterval(()=>{if(!document.hidden)charger()},6e4);
+}
+</script>
+</body>
+</html>
