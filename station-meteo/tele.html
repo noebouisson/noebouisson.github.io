@@ -100,12 +100,17 @@ body.actif{cursor:auto}
 
 /* Courbes */
 #bas{left:0;top:38.5rem;width:100%;height:17.75rem;padding:1.8rem 4rem 0;background:#fff;display:-webkit-flex;display:flex;transition:background 3s}
-#bas>div{width:28.8rem;margin-right:2.8rem}
+#bas>div{width:21rem;margin-right:2.6rem}
+#bas #records{width:21.2rem}
+#records div{margin-top:.7rem;font-size:1.6rem;color:#4a5d70}
+#records b{font-size:3rem;margin-right:.8rem;color:#10243a}
+#records p{margin:0;white-space:nowrap;font-size:1.6rem}
+.nuit #records div{color:#b4c5d6}.nuit #records b{color:#f2f7fc}.noir #records div{color:#98a3ad}.noir #records b{color:#dfe5ea}
 #bas>div:last-child{margin-right:0}
 h2{margin:0;font-size:2.1rem}
 h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-radius:50%}
 #bas p{margin:.4rem 0 .5rem;font-size:1.8rem;color:#4a5d70}
-#bas svg{display:block;width:28.8rem;height:9.4rem;overflow:visible}
+#bas svg{display:block;width:21rem;height:9.4rem;overflow:visible}
 #bas text{font-size:1.5rem;fill:#4a5d70}
 #bas line{stroke:#d7e0e8}
 #bas .bout{animation:briller 2.6s ease-in-out infinite}
@@ -201,6 +206,7 @@ h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-r
 <div><h2><i style="background:#e05a22"></i>Température</h2><p id="mt">&nbsp;</p><svg id="gt"></svg></div>
 <div><h2><i style="background:#3585da"></i>Humidité</h2><p id="mh">&nbsp;</p><svg id="gh"></svg></div>
 <div><h2><i style="background:#8a66de"></i>Pression</h2><p id="mp">&nbsp;</p><svg id="gp"></svg></div>
+<div id="records"><h2>Records</h2><div>Le plus chaud<p><b id="rmax">–</b><span id="dmax"></span></p></div><div>Le plus froid<p><b id="rmin">–</b><span id="dmin"></span></p></div></div>
 </div>
 <div id="infos">
 <div id="heure"></div><div id="date"></div>
@@ -213,7 +219,7 @@ h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-r
 </div>
 <script>
 (function(){
-var CANAL='3632753', H=36e5, J=24*H, NB='\u00a0', points=[], erreur='', decal=0, ouvert=Date.now(), noir=false, actif=false, leger=false, decor='', minuteur=0;
+var CANAL='3632753', H=36e5, J=24*H, NB='\u00a0', points=[], ancien=[], gardes=[], erreur='', decal=0, ouvert=Date.now(), noir=false, actif=false, leger=false, decor='', minuteur=0;
 // ?heure=13 dans l'adresse montre le decor de 13 h
 var essai=/[?&]heure=([\d.]+)/.exec(location.search);essai=essai?parseFloat(essai[1]):null;
 try{noir=localStorage.getItem('tele-noir')==='1'}catch(e){}
@@ -269,6 +275,20 @@ function decorer(){
   for(i=0;i<9;i++){var k=i-4;s+='<svg viewBox="0 0 60 30" style="left:'+Math.abs(k)*2.1+'rem;top:'+(4+k*.9).toFixed(1)+'rem;animation-delay:-'+(i*.23).toFixed(2)+'s"><path d="M4 8Q18 2 30 18Q42 2 56 8"/></svg>'}
   $('vol').innerHTML=s;
 }
+// Tendance simple d'apres la pression sur 3 h : une estimation, pas une vraie prevision
+function tendance(d){return d<=-3?'Le temps se gâte vite':d<-1?'Le temps peut se gâter':d>1?'Le temps s’améliore':'Temps stable'}
+// Ecart avec la meme heure hier, a 30 min pres
+function ecartHier(fin,t){
+  var but=fin.x-J, mieux=null, i, e;
+  for(i=0;i<points.length;i++){e=points[i];if(e.t!==null&&Math.abs(e.x-but)<=18e5&&(!mieux||Math.abs(e.x-but)<Math.abs(mieux.x-but)))mieux=e}
+  return mieux?t-mieux.t:null;
+}
+function records(){
+  var a=gardes.concat(ancien,points), hi=null, lo=null, i, e;
+  for(i=0;i<a.length;i++){e=a[i];if(e.t===null)continue;if(!hi||e.t>hi.t)hi=e;if(!lo||e.t<lo.t)lo=e}
+  function jour(x){var d=new Date(x);return d.toDateString()===new Date().toDateString()?'aujourd’hui':'le '+d.getDate()+'/'+(d.getMonth()+1)}
+  if(hi){$('rmax').textContent=nb(hi.t,1)+NB+'°C';$('dmax').textContent=jour(hi.x);$('rmin').textContent=nb(lo.t,1)+NB+'°C';$('dmin').textContent=jour(lo.x)}
+}
 function afficher(){
   var fin=points[points.length-1], E=$('etat');
   if(!fin){E.className='vieux';E.textContent=erreur||'Aucune mesure reçue';return}
@@ -279,18 +299,18 @@ function afficher(){
   var a=dernier('p',fin.x-3*H,fin.x-4*H);
   $('tend').textContent=p===null||a===null?'':p-a>1?'en hausse':p-a<-1?'en baisse':'stable';
   var age=Date.now()-fin.x, vieux=age>25*6e4;
-  $('titre').textContent=vieux?'Dernière mesure':'En ce moment';
+  var ec=t===null?null:ecartHier(fin,t);
+  $('titre').textContent=vieux?'Dernière mesure':'En ce moment'+(ec===null?'':Math.abs(ec)<.5?', comme hier':', '+nb(Math.abs(ec),1)+NB+'°C de '+(ec>0?'plus':'moins')+' qu’hier');
   E.className=vieux||erreur?'vieux':'';
   var j=new Date(fin.x), auj=j.toDateString()===new Date().toDateString();
-  // Rien a dire quand tout va bien
-  E.textContent=erreur||(vieux?'La station n’envoie plus depuis '+(auj?'':'le '+j.getDate()+' '+MOIS[j.getMonth()]+' à ')+hm(fin.x):'');
+  E.textContent=erreur||(vieux?'La station n’envoie plus depuis '+(auj?'':'le '+j.getDate()+' '+MOIS[j.getMonth()]+' à ')+hm(fin.x):p===null||a===null?'':tendance(p-a));
 }
 function tracer(m){
-  var svg=$('g'+m.k), box=svg.getBoundingClientRect(), W=box.width, Ht=box.height, r=W/28.8, x1=Date.now(), x0=x1-J, pts=[], i, s='';
+  var svg=$('g'+m.k), box=svg.getBoundingClientRect(), W=box.width, Ht=box.height, r=W/21, x1=Date.now(), x0=x1-J, pts=[], i, s='';
   for(i=0;i<points.length;i++)if(points[i].x>=x0&&points[i][m.k]!==null)pts.push(points[i]);
   if(!pts.length){$('m'+m.k).textContent='Aucune mesure en 24 h';svg.innerHTML='';return}
   var lo=1/0, hi=-1/0;for(i=0;i<pts.length;i++){lo=Math.min(lo,pts[i][m.k]);hi=Math.max(hi,pts[i][m.k])}
-  $('m'+m.k).textContent='De '+nb(lo,m.d)+' à '+nb(hi,m.d)+NB+m.u+' en 24 h';
+  $('m'+m.k).textContent=nb(lo,m.d)+' à '+nb(hi,m.d)+NB+m.u;
   var marge=Math.max(m.min-(hi-lo),(hi-lo)*.15)/2, y0=lo-marge, y1=hi+marge, bas=Ht-2.3*r, haut=.4*r;
   function X(t){return (t-x0)/J*W} function Y(v){return haut+(y1-v)/(y1-y0)*(bas-haut)}
   s+='<line x1="0" x2="'+W+'" y1="'+bas+'" y2="'+bas+'" stroke-width="'+(.12*r)+'"/>';
@@ -311,23 +331,31 @@ function tracer(m){
   var z=pts[pts.length-1];s+='<circle class="bout" cx="'+X(z.x)+'" cy="'+Y(z[m.k])+'" r="'+(.6*r)+'" fill="'+m.c+'"/>';
   svg.innerHTML=s;
 }
-function tout(){afficher();for(var i=0;i<M.length;i++)tracer(M[i])}
-function charger(){
+function tout(){afficher();records();for(var i=0;i<M.length;i++)tracer(M[i])}
+function lire(quoi,bien,rate){
   var q=new XMLHttpRequest();
-  q.open('GET','https://api.thingspeak.com/channels/'+CANAL+'/feeds.json?results=1500&_='+Date.now());
+  q.open('GET','https://api.thingspeak.com/channels/'+CANAL+'/feeds.json?'+quoi+'&_='+Date.now());
   q.timeout=2e4;
   q.onload=function(){
-    var j=null;try{j=JSON.parse(q.responseText)}catch(e){}
-    if(q.status!==200||!j||!j.feeds){erreur='ThingSpeak ne répond pas bien';return tout()}
-    erreur='';points=[];
+    var j=null, liste=[];try{j=JSON.parse(q.responseText)}catch(e){}
+    if(q.status!==200||!j||!j.feeds)return rate('ThingSpeak ne répond pas bien');
     for(var i=0;i<j.feeds.length;i++){var e=j.feeds[i], o={x:Date.parse(e.created_at)};
       for(var n=0;n<M.length;n++){var v=parseFloat(e[M[n].f]);o[M[n].k]=isFinite(v)?v:null}
       // 0 % d'humidité = lecture ratée du DHT11
       if(o.h!==null&&o.h<=0)o.h=null;
-      points.push(o)}
-    tout();
+      liste.push(o)}
+    bien(liste);
   };
-  q.onerror=q.ontimeout=function(){erreur='Pas de connexion internet';tout()};
+  q.onerror=q.ontimeout=function(){rate('Pas de connexion internet')};
+  q.send();
+}
+function charger(){lire('results=1500',function(l){erreur='';points=l;tout()},function(m){erreur=m;tout()})}
+// Les derniers jours (ThingSpeak limite la durée), puis les records enregistres par alertes.py
+function chargerHistorique(){
+  lire('days=30&average=10',function(l){ancien=l;records()},function(){});
+  var q=new XMLHttpRequest();
+  q.open('GET','https://raw.githubusercontent.com/noebouisson/noebouisson.github.io/main/station-meteo/records.json?_='+Date.now());
+  q.onload=function(){try{var j=JSON.parse(q.responseText);gardes=[{x:Date.parse(j.max.x),t:j.max.t},{x:Date.parse(j.min.x),t:j.min.t}];records()}catch(e){}};
   q.send();
 }
 decorer();$('mode').textContent=noir?'Version couleur':'Version noire';
@@ -340,6 +368,7 @@ setTimeout(function(){
   var n=0, debut=Date.now();
   (function image(){n++;if(Date.now()-debut<4e3)return requestAnimationFrame(image);if(!document.hidden&&n/4<18){leger=true;habiller()}})();
 },8e3);
+chargerHistorique();setInterval(chargerHistorique,H);
 charger();setInterval(function(){
   charger();
   // Bouge de quelques pixels pour ne pas marquer la dalle

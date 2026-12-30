@@ -32,7 +32,10 @@ h1{margin-top:clamp(28px,6vh,64px);font-size:clamp(26px,3.4vw,38px);line-height:
 .now{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:14px}
 .now dt{font-size:16px}.now dd{font-size:30px;font-weight:700;line-height:1.2}
 .now small{display:block;font-size:15px;font-weight:400}
-#etat{margin-top:18px;font-size:16px}
+#hier{margin-top:14px;font-size:20px}
+#etat{margin-top:12px;font-size:16px}
+.records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin-top:20px}
+.rt{margin-top:44px;border-top:1px solid var(--line);padding-top:28px}.records dt{color:var(--soft)}.records dd{font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1.1}.records small{display:block;font-size:16px;font-weight:400;color:var(--soft)}
 #exemple{align-self:flex-start;margin-top:16px;padding:8px 14px;border-radius:10px;background:var(--panel);font-size:16px}
 [hidden]{display:none!important}
 .courbes{padding-block:clamp(32px,5vw,64px)}
@@ -89,6 +92,7 @@ input{width:100%;min-height:48px;margin-top:6px;padding:8px 12px;border:2px soli
 <div class="top"><span>Station météo</span><button id="regler" type="button">Réglages</button></div>
 <h1>En ce moment, il fait <span id="temp">–</span></h1>
 <dl class="now"><div><dt>Humidité</dt><dd id="hum">–</dd></div><div><dt>Pression</dt><dd><span id="pres">–</span><small id="tend"></small></dd></div></dl>
+<p id="hier"></p>
 <p id="etat" role="status">Chargement…</p>
 <p id="exemple" hidden><strong>Données d'exemple.</strong> Ouvre Réglages pour voir ta station.</p>
 </div>
@@ -98,6 +102,7 @@ input{width:100%;min-height:48px;margin-top:6px;padding:8px 12px;border:2px soli
 <div class="head"><h2>Les courbes</h2><div class="periode" role="group" aria-label="Période">
 <button type="button" data-j="1" aria-pressed="true">24 heures</button><button type="button" data-j="7" aria-pressed="false">7 jours</button><button type="button" data-j="30" aria-pressed="false">30 jours</button></div></div>
 <div class="graphs" id="graphs"></div>
+<h2 class="rt">Records de température</h2><dl class="records"><div><dt>Le plus chaud</dt><dd><span id="rmax">–</span><small id="dmax"></small></dd></div><div><dt>Le plus froid</dt><dd><span id="rmin">–</span><small id="dmin"></small></dd></div></dl>
 <details><summary>Voir les chiffres</summary><table><thead><tr><th>Quand</th><th>Temp.</th><th>Humidité</th><th>Pression</th></tr></thead><tbody id="lignes"></tbody></table></details>
 </div></section>
 <section class="steps band"><div class="in"><h2>Comment ça marche</h2><ol>
@@ -126,7 +131,7 @@ const quand=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',h
 const CANAL='3632753';
 let conf={};try{conf=JSON.parse(localStorage.getItem('station')||'{}')}catch{}
 if(!conf.canal&&!conf.demo)conf={canal:CANAL};
-let jours=1, recent=[], serie=[], tour=0;
+let jours=1, ancien=[], recent=[], serie=[], tour=0;
 
 function exemple(j){
   const pas=j===1?10*6e4:j===7?H:4*H, fin=Date.now(), r=[];
@@ -145,6 +150,23 @@ async function lire(q){
   if(!Array.isArray(j?.feeds))throw Error('Channel introuvable, ou clé de lecture fausse. Ouvre Réglages.');
   return j.feeds.map(e=>{const o={x:Date.parse(e.created_at)};for(const m of M){const v=parseFloat(e[m.f]);o[m.k]=Number.isFinite(v)?v:null}return o});
 }
+function records(){
+  const a=[...ancien,...recent].filter(e=>e.t!=null);
+  if(!a.length){for(const i of ['rmax','rmin'])$(i).textContent='–';for(const i of ['dmax','dmin'])$(i).textContent='';return}
+  const hi=a.reduce((x,e)=>e.t>x.t?e:x), lo=a.reduce((x,e)=>e.t<x.t?e:x);
+  const jour=x=>'le '+new Date(x).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  $('rmax').textContent=val(hi.t,M[0]);$('dmax').textContent=jour(hi.x);$('rmin').textContent=val(lo.t,M[0]);$('dmin').textContent=jour(lo.x);
+}
+// Les derniers jours (ThingSpeak limite la durée), puis les records enregistrés par alertes.py
+async function historique(){
+  const n=conf;let a=[];
+  if(conf.demo)a=exemple(30);else try{a=await lire({days:30,average:10})}catch{}
+  if(conf.canal===CANAL)try{
+    const j=await(await fetch('https://raw.githubusercontent.com/noebouisson/noebouisson.github.io/main/station-meteo/records.json?_='+Date.now())).json();
+    a=[...a,{x:Date.parse(j.max.x),t:j.max.t},{x:Date.parse(j.min.x),t:j.min.t}];
+  }catch{}
+  if(n===conf){ancien=a;records()}
+}
 async function charger(){
   const n=++tour, demo=!!conf.demo;
   $('exemple').hidden=!demo;
@@ -156,7 +178,7 @@ async function charger(){
       b??=a.filter(e=>e.x>=Date.now()-J);
     }
     if(n!==tour)return;
-    recent=a;serie=b;maintenant(demo);
+    recent=a;serie=b;maintenant(demo);records();
   }catch(e){if(n!==tour)return;$('etat').textContent=e.message}
   dessiner();
 }
@@ -167,7 +189,12 @@ function maintenant(demo){
   $('temp').textContent=val(der('t'),M[0]);$('hum').textContent=val(der('h'),M[1]);$('pres').textContent=val(der('p'),M[2]);
   const p=der('p'), av=fin&&recent.findLast(e=>e.p!=null&&e.x<=fin.x-3*H&&e.x>fin.x-4*H);
   const d=p!=null&&av?p-av.p:null;
-  $('tend').textContent=d==null?'':d>1?'En hausse depuis 3 h':d<-1?'En baisse depuis 3 h':'Stable depuis 3 h';
+  $('tend').textContent=d==null?'':d<=-3?'Le temps se gâte vite':d<-1?'Le temps peut se gâter':d>1?'Le temps s\'améliore':'Temps stable';
+  // Écart avec la même heure hier, à 30 min près
+  const t=der('t'), but=fin?fin.x-J:0;
+  const h=recent.filter(e=>e.t!=null&&Math.abs(e.x-but)<=18e5).sort((a,b)=>Math.abs(a.x-but)-Math.abs(b.x-but))[0];
+  const ec=t!=null&&h?t-h.t:null;
+  $('hier').textContent=ec==null?'':Math.abs(ec)<.5?'Comme hier à la même heure':`${nb(Math.abs(ec),1)}\u00a0°C de ${ec>0?'plus':'moins'} qu'hier à la même heure`;
   const mn=Math.round(age/6e4);
   $('etat').textContent=demo?'':!fin?"Aucune mesure reçue pour l'instant.":age>30*6e4?`Pas de nouvelle mesure depuis le ${quand(fin.x)}.`:mn<1?"Mesuré à l'instant":`Mesuré il y a ${mn} min`;
 }
@@ -229,13 +256,13 @@ function dessiner(){
 document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{
   jours=+b.dataset.j;document.querySelectorAll('[data-j]').forEach(o=>o.setAttribute('aria-pressed',o===b));charger();
 });
-const garder=c=>{conf=c;try{localStorage.setItem('station',JSON.stringify(c))}catch{}recent=[];serie=[];for(const i of ['temp','hum','pres'])$(i).textContent='–';$('tend').textContent='';$('etat').textContent='Chargement…';$('dlg').close();charger()};
+const garder=c=>{conf=c;try{localStorage.setItem('station',JSON.stringify(c))}catch{}recent=[];serie=[];ancien=[];$('hier').textContent='';for(const i of ['temp','hum','pres'])$(i).textContent='–';$('tend').textContent='';$('etat').textContent='Chargement…';$('dlg').close();charger();historique()};
 $('regler').onclick=()=>{$('canal').value=conf.canal||'';$('cle').value=conf.cle||'';$('dlg').showModal()};
 $('fermer').onclick=()=>$('dlg').close();
 $('demo').onclick=()=>garder({demo:true});
 $('form').onsubmit=e=>{e.preventDefault();const canal=$('canal').value.trim();garder(canal?{canal,cle:$('cle').value.trim()}:{canal:CANAL})};
 const ro=new ResizeObserver(()=>M.forEach(tracer));ro.observe($('graphs'));
-charger();setInterval(()=>{if(!document.hidden)charger()},6e4);
+charger();historique();setInterval(()=>{if(!document.hidden)charger()},6e4);setInterval(historique,36e5);
 }
 </script>
 </body>
