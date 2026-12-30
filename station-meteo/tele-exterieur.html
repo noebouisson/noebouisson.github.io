@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Météo télé : extérieur</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="tele.css?v=1">
+</head>
+<body class="dehors">
+<div class="ciel" id="cj"></div><div class="ciel" id="cs"></div><div class="ciel" id="cn"></div><div class="ciel" id="co"></div><div class="ciel" id="gris"></div>
+<div id="sol"></div>
+<div id="scene">
+<div id="paysage"></div>
+<div id="nuages2"></div>
+<div id="station"><svg viewBox="0 0 240 405">
+<ellipse cx="120" cy="392" rx="112" ry="10" fill="#0a1830" opacity=".25"/>
+<path d="M61 224 40 388M161 224 182 388M50 304H172" stroke="#8c5a35" stroke-width="12" stroke-linecap="round"/>
+<path d="M115 16V74" stroke="#5b6b7a" stroke-width="5"/>
+<path d="M28 104H194V234H28z" fill="#fff"/><path d="M152 104H194V234H152z" fill="#c9d6e2"/>
+<path d="M41 123H140M41 142H140M41 161H140M41 180H140M41 199H140M41 218H140" stroke="#9db0c2" stroke-width="7"/>
+<path d="M163 123H185M163 142H185M163 161H185M163 180H185M163 199H185M163 218H185" stroke="#8399ae" stroke-width="7"/>
+<path d="M10 106 37 72H185L212 106z" fill="#e4572e"/><path d="M10 106H212V116H10z" fill="#ad3b1b"/></svg>
+<svg id="helice" viewBox="0 0 96 26" style="left:4.2rem;top:.2rem;width:6rem;height:1.6rem"><path d="M14 13H82" stroke="#5b6b7a" stroke-width="4"/><path d="M20 3A10 10 0 0 0 20 23zM76 3A10 10 0 0 1 76 23z" fill="#e4572e"/><circle cx="48" cy="13" r="5" fill="#5b6b7a"/></svg></div>
+<div id="brouillard"></div>
+<div id="pluie" class="chute"></div><div id="neige" class="chute"></div><div id="eclair"></div>
+<div id="source">Météo : Open-Meteo.com</div>
+<div id="bas">
+<div><h2><i style="background:#e05a22"></i>Température</h2><p id="mt">&nbsp;</p><svg id="gt"></svg></div>
+<div><h2><i style="background:#3585da"></i>Humidité</h2><p id="mh">&nbsp;</p><svg id="gh"></svg></div>
+<div><h2><i style="background:#8a66de"></i>Pression</h2><p id="mp">&nbsp;</p><svg id="gp"></svg></div>
+<div id="records"><h2>Records, 3 mois</h2><div>Le plus chaud<p><b id="rmax">–</b><span id="dmax"></span></p></div><div>Le plus froid<p><b id="rmin">–</b><span id="dmin"></span></p></div></div>
+</div>
+<div id="infos">
+<div id="heure"></div><div id="date"></div>
+<div id="titre">En ce moment</div><div id="temp">–</div>
+<div id="etat">Chargement…</div>
+<div class="stat" style="top:13.4rem">Humidité<b id="hum">–</b></div>
+<div class="stat" style="top:23.4rem">Pression<b id="pres">–</b><span id="tend"></span></div>
+<button id="mode" type="button">Version noire</button>
+<a id="autre" href="tele.html">Voir l’intérieur</a>
+</div>
+</div>
+<script>var LIEU={nom:'Avignon',lat:43.95,lon:4.81};</script>
+<script src="tele.js?v=1"></script>
+</body>
+</html>
