@@ -23,6 +23,7 @@ body.actif{cursor:auto}
 #scene{position:absolute;left:50%;top:50%;width:100rem;height:56.25rem;margin:-28.125rem 0 0 -50rem}
 #scene>div,#scene>svg,#nuages svg,#etoiles i,#lucioles i,#oiseaux svg{position:absolute}
 .jourseul,.nuitseul{transition:opacity 4s}
+.soirseul{opacity:0;transition:opacity 4s}.soir .soirseul{opacity:1}
 .nuitseul,.nuit .jourseul{opacity:0}.nuit .nuitseul{opacity:1}
 
 /* Soleil et lune */
@@ -30,21 +31,35 @@ body.actif{cursor:auto}
 #soleil svg,#lune svg{position:absolute;left:0;top:0;width:100%;height:100%}
 #nuages svg,#oiseaux,#filante,.arbre,#helice,#rayons,.halo,#lucioles i{will-change:transform}
 #rayons{animation:tourner 120s linear infinite}
-.soir #soleil{top:9rem}
+#soleil{transition:opacity 4s,transform 5s}
+#lune{left:78.75rem;top:-2.4rem;width:20rem;height:20rem}
 .soir #disque{fill:#ff7a4d}.soir #rayons{opacity:.6}
 .halo{animation:respirer 7s ease-in-out infinite}
 .noir #lune{opacity:.75}
 
 /* Etoiles, etoile filante, lucioles */
 #etoiles,#lucioles{left:0;top:0;width:100rem;height:38rem}
-#etoiles i{border-radius:50%;background:#f4f1dc;animation:briller 5s ease-in-out infinite}
+#etoiles i{border-radius:50%;background:#fff;animation:scintiller 3s ease-in-out infinite}
+#etoiles svg{position:absolute;fill:#fff;animation:eclat 4s ease-in-out infinite}
 #filante{left:20rem;top:3rem;width:14rem;height:.22rem;border-radius:1rem;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);opacity:0;animation:filer 37s linear infinite 6s}
+#filante2{left:62rem;top:1rem;width:10rem;height:.18rem;border-radius:1rem;background:linear-gradient(270deg,rgba(255,255,255,0),#fff);opacity:0;animation:filer2 29s linear infinite 17s}
 #lucioles i{width:.5rem;height:.5rem;border-radius:50%;background:#ffe27a;box-shadow:0 0 1.2rem .4rem rgba(255,226,122,.55);opacity:0;animation:voler 11s ease-in-out infinite}
+
+/* Le soir : lueur, montgolfiere, poussieres dorees, vol d'oiseaux. La nuit : brume */
+#lueur{left:-20rem;top:19rem;width:140rem;height:19.5rem;background:linear-gradient(rgba(255,120,70,0),rgba(255,112,66,.6));animation:lueur 9s ease-in-out infinite}
+#ballon{left:0;top:3rem;width:6.5rem;height:9.5rem;animation:deriver 150s linear infinite -45s}
+#ballon svg{width:100%;height:100%;transform-origin:50% 0;animation:plier 6s ease-in-out infinite}
+#poussieres{left:0;top:0;width:100rem;height:38.5rem}
+#poussieres i{position:absolute;width:.42rem;height:.42rem;border-radius:50%;background:#fff3c4;box-shadow:0 0 .8rem .2rem rgba(255,236,160,.8);opacity:0;animation:monter 14s linear infinite}
+#vol{left:0;top:4rem;width:20rem;height:9rem;animation:rentrer 60s linear infinite -8s}
+#vol svg{position:absolute;width:1.9rem;fill:none;stroke:#4a2f3f;stroke-width:4;stroke-linecap:round;animation:battre 1s ease-in-out infinite}
+.brume{left:-40rem;width:180rem;height:7rem;background:radial-gradient(ellipse at center,rgba(190,215,240,.3),rgba(190,215,240,0) 68%);animation:brume 48s ease-in-out infinite}
+.brume{display:none}.nuit .brume{display:block}.noir .brume{opacity:.3}
 
 /* Nuages et oiseaux */
 #nuages{left:0;top:0;width:100rem;height:30rem}
 #nuages svg{left:0;fill:#fff;animation:passer 170s linear infinite;transition:fill 3s}
-.soir #nuages svg{fill:#fff1e0}.nuit #nuages svg{fill:#3d5d83}.noir #nuages svg{fill:#14181d}
+.soir #nuages svg{fill:#ffd9c2}#nuages{transition:opacity 4s}.nuit #nuages{opacity:.55}.nuit #nuages svg{fill:#4a6c94}.noir #nuages{opacity:.8}.noir #nuages svg{fill:#14181d}
 #oiseaux{left:0;top:7rem;width:10rem;height:6rem;animation:migrer 75s linear infinite 4s;transform:translateX(-20rem)}
 #oiseaux svg{fill:none;stroke:#28435e;stroke-width:3;stroke-linecap:round;animation:battre .9s ease-in-out infinite}
 
@@ -105,6 +120,14 @@ h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-r
 @keyframes respirer{50%{transform:scale(1.12);opacity:.65}}
 @keyframes briller{50%{opacity:.25}}
 @keyframes filer{0%{opacity:0;transform:rotate(18deg) translateX(0)}.4%{opacity:1}2.6%{opacity:0;transform:rotate(18deg) translateX(46rem)}100%{opacity:0;transform:rotate(18deg) translateX(46rem)}}
+@keyframes scintiller{0%,100%{opacity:1;transform:scale(1.25)}35%{opacity:.2;transform:scale(.6)}50%{opacity:.85;transform:scale(1.05)}65%{opacity:.35;transform:scale(.75)}}
+@keyframes eclat{0%,100%{opacity:.25;transform:scale(.45) rotate(0deg)}45%{opacity:1;transform:scale(1.15) rotate(20deg)}60%{opacity:.7;transform:scale(.8) rotate(24deg)}72%{opacity:1;transform:scale(1.05) rotate(28deg)}}
+@keyframes filer2{0%{opacity:0;transform:rotate(-24deg) translateX(0)}.5%{opacity:1}3%{opacity:0;transform:rotate(-24deg) translateX(-38rem)}100%{opacity:0;transform:rotate(-24deg) translateX(-38rem)}}
+@keyframes lueur{50%{opacity:.55}}
+@keyframes deriver{0%{transform:translate(-10rem,6rem)}30%{transform:translate(28rem,-1rem)}60%{transform:translate(66rem,2rem)}100%{transform:translate(108rem,-5rem)}}
+@keyframes monter{0%{opacity:0;transform:translate(0,0)}20%{opacity:.95}70%{opacity:.6}100%{opacity:0;transform:translate(4rem,-15rem)}}
+@keyframes rentrer{from{transform:translate(112rem,3rem)}to{transform:translate(-30rem,-2rem)}}
+@keyframes brume{0%,100%{transform:translateX(-14rem)}50%{transform:translateX(16rem)}}
 @keyframes voler{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}50%{opacity:.15;transform:translate(3rem,-2.4rem)}75%{opacity:.9}100%{opacity:0;transform:translate(-1.5rem,-3.4rem)}}
 @keyframes passer{from{transform:translateX(-30rem)}to{transform:translateX(120rem)}}
 @keyframes migrer{0%{transform:translate(-20rem,4rem)}45%{transform:translate(125rem,-3rem)}100%{transform:translate(125rem,-3rem)}}
@@ -112,7 +135,7 @@ h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-r
 @keyframes plier{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.8deg)}}
 @keyframes helice{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
 /* Télé peu puissante : on garde seulement nuages, oiseaux, hélice et étoile filante */
-.leger .halo,.leger #rayons,.leger .arbre,.leger #etoiles i,.leger #lucioles i,.leger #bas .bout{animation:none}
+.leger .halo,.leger #rayons,.leger .arbre,.leger #lueur,.leger #poussieres i,.leger .brume,.leger #lucioles i,.leger #bas .bout{animation:none}
 .leger .ciel{transition:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -122,15 +145,35 @@ h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-r
 <div id="sol"></div>
 <div id="scene">
 <div id="etoiles" class="nuitseul"></div>
-<div id="filante-c" class="nuitseul" style="left:0;top:0"><div id="filante" style="position:absolute"></div></div>
+<div id="filante-c" class="nuitseul" style="left:0;top:0"><div id="filante" style="position:absolute"></div><div id="filante2" style="position:absolute"></div></div>
 <div id="soleil" class="jourseul">
 <svg id="rayons" viewBox="0 0 200 200"><g stroke="#ffd43b" stroke-width="7" stroke-linecap="round" opacity=".75"><path d="M100 14V30M100 170V186M14 100H30M170 100H186M39 39 50.5 50.5M149.5 149.5 161 161M161 39 149.5 50.5M50.5 149.5 39 161"/></g></svg>
 <svg class="halo" viewBox="0 0 200 200"><circle cx="100" cy="100" r="64" fill="#fff3b8" opacity=".4"/></svg>
 <svg viewBox="0 0 200 200"><circle id="disque" cx="100" cy="100" r="50" fill="#ffd43b"/></svg></div>
 <div id="lune" class="nuitseul">
-<svg class="halo" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="#f4f1dc" opacity=".07"/><circle cx="100" cy="100" r="66" fill="#f4f1dc" opacity=".1"/></svg>
-<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="50" fill="#f4f1dc"/><g fill="#d9d3b4"><circle cx="84" cy="86" r="10"/><circle cx="118" cy="108" r="13"/><circle cx="92" cy="124" r="7"/><circle cx="116" cy="74" r="5"/></g></svg></div>
+<svg class="halo" viewBox="0 0 200 200"><circle cx="100" cy="100" r="82" fill="#f4f1dc" opacity=".06"/><circle cx="100" cy="100" r="65" fill="#f4f1dc" opacity=".09"/></svg>
+<svg viewBox="0 0 200 200"><defs>
+<radialGradient id="ml" cx=".42" cy=".38" r=".66"><stop offset="0" stop-color="#fffdf0"/><stop offset=".6" stop-color="#ebe6d2"/><stop offset="1" stop-color="#bdb69d"/></radialGradient>
+<clipPath id="mc"><circle cx="100" cy="100" r="50"/></clipPath></defs>
+<g clip-path="url(#mc)"><g transform="rotate(-14 100 100)">
+<path d="M50 50H150V150H50z" fill="url(#ml)"/>
+<g fill="#a9a48f" opacity=".62">
+<path d="M66 68C74 56 92 56 97 66C101 76 93 87 81 87C69 88 60 79 66 68z"/>
+<path d="M100 68C106 62 117 64 119 72C120 80 112 86 105 83C99 80 96 73 100 68z"/>
+<path d="M112 84C121 79 132 84 132 93C132 102 121 105 114 100C107 96 106 88 112 84z"/>
+<path d="M131 72C136 69 142 73 142 79C141 85 134 86 131 82C128 79 128 74 131 72z"/>
+<path d="M129 99C136 97 142 103 140 111C137 118 129 116 127 110C125 106 125 101 129 99z"/>
+<path d="M54 84C60 80 67 88 72 95C80 101 84 110 78 118C70 124 60 116 55 107C50 99 49 88 54 84z"/>
+<path d="M85 114C93 110 101 114 100 121C99 128 89 130 84 125C80 121 81 116 85 114z"/></g>
+<g stroke="#fffef4" stroke-width=".9" stroke-linecap="round" opacity=".55"><path d="M104 137 92 108M104 137 112 104M104 137 128 118M104 137 76 126M104 137 84 143M104 137 126 140"/><path d="M80 97 71 91M80 97 89 93M80 97 78 107M80 97 88 103"/></g>
+<g fill="#c9c3ab"><circle cx="104" cy="137" r="4.6"/><circle cx="80" cy="97" r="3.4"/><circle cx="68" cy="99" r="2.2"/><circle cx="118" cy="126" r="3.4"/><circle cx="127" cy="131" r="2.6"/><circle cx="110" cy="120" r="2.4"/><circle cx="92" cy="139" r="2.8"/><circle cx="88" cy="59" r="2.6"/><circle cx="112" cy="56" r="2.4"/><circle cx="124" cy="62" r="2"/><circle cx="101" cy="97" r="1.8"/><circle cx="116" cy="112" r="1.7"/><circle cx="72" cy="131" r="2.4"/><circle cx="136" cy="123" r="2"/></g>
+<g fill="none" stroke="#8d8873" stroke-width="1" stroke-linecap="round"><path d="M100.5 134.5A4.6 4.6 0 0 1 107 133.5M77.3 95A3.4 3.4 0 0 1 82 94.3M115.2 124A3.4 3.4 0 0 1 120 123.3M89.8 137.2A2.8 2.8 0 0 1 93.6 136.7M86 57.4A2.6 2.6 0 0 1 89.5 57M125 129.4A2.6 2.6 0 0 1 128.5 128.9"/></g>
+<g fill="none" stroke="#fffef4" stroke-width="1" stroke-linecap="round"><path d="M101 140.4A4.6 4.6 0 0 0 107.8 139.5M78.5 99.9A3.4 3.4 0 0 0 82.8 98.9M116.7 129A3.4 3.4 0 0 0 121 127.7M91 141.5A2.8 2.8 0 0 0 94.4 140.4M87 61.3A2.6 2.6 0 0 0 90 60.5"/></g></g>
+<g id="ombre" fill="#0b1730"></g></g></svg></div>
+<div class="soirseul" style="left:0;top:0"><div id="lueur" style="position:absolute"></div></div>
 <div id="nuages"></div>
+<div class="soirseul" style="left:0;top:0"><div id="vol" style="position:absolute"></div>
+<div id="ballon" style="position:absolute"><svg viewBox="0 0 130 190"><path d="M65 4C104 4 124 32 124 62C124 94 96 112 82 136H48C34 112 6 94 6 62C6 32 26 4 65 4z" fill="#e4572e"/><path d="M65 4C84 4 95 32 95 62C95 94 82 114 76 136H54C48 114 35 94 35 62C35 32 46 4 65 4z" fill="#ffe3a3"/><path d="M65 4C71 4 77 32 77 62C77 94 72 114 69 136H61C58 114 53 94 53 62C53 32 59 4 65 4z" fill="#e4572e"/><path d="M65 4C104 4 124 32 124 62C124 94 96 112 82 136H72C98 98 100 34 65 4z" fill="#7a1f2b" opacity=".22"/><path d="M50 136 55 160M80 136 75 160" stroke="#5a3a28" stroke-width="2"/><path d="M52 160H78V176Q78 182 72 182H58Q52 182 52 176z" fill="#8c5a35"/><path d="M52 160H78V165H52z" fill="#6b4226"/></svg></div></div>
 <div id="oiseaux-c" class="jourseul" style="left:0;top:0"><div id="oiseaux" style="position:absolute">
 <svg viewBox="0 0 60 30" style="left:0;top:2rem;width:3rem"><path d="M4 8Q18 2 30 18Q42 2 56 8"/></svg>
 <svg viewBox="0 0 60 30" style="left:3.6rem;top:.4rem;width:2.4rem;animation-delay:-.3s"><path d="M4 8Q18 2 30 18Q42 2 56 8"/></svg>
@@ -151,6 +194,8 @@ h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-r
 <path d="M163 123H185M163 142H185M163 161H185M163 180H185M163 199H185M163 218H185" stroke="#8399ae" stroke-width="7"/>
 <path d="M10 106 37 72H185L212 106z" fill="#e4572e"/><path d="M10 106H212V116H10z" fill="#ad3b1b"/></svg>
 <svg id="helice" viewBox="0 0 96 26" style="left:4.2rem;top:.2rem;width:6rem;height:1.6rem"><path d="M14 13H82" stroke="#5b6b7a" stroke-width="4"/><path d="M20 3A10 10 0 0 0 20 23zM76 3A10 10 0 0 1 76 23z" fill="#e4572e"/><circle cx="48" cy="13" r="5" fill="#5b6b7a"/></svg></div>
+<div class="brume" style="top:27rem"></div><div class="brume" style="top:31rem;animation-delay:-20s;animation-duration:64s"></div>
+<div id="poussieres" class="soirseul"></div>
 <div id="lucioles" class="nuitseul"></div>
 <div id="bas">
 <div><h2><i style="background:#e05a22"></i>Température</h2><p id="mt">&nbsp;</p><svg id="gt"></svg></div>
@@ -187,7 +232,20 @@ function horloge(){
   var lever=[8.2,7.7,6.9,6.9,6.2,6,6.2,6.7,7.3,7.9,7.6,8.1][m], coucher=[17.5,18.2,18.9,20.5,21.1,21.5,21.3,20.7,19.7,18.8,17.3,17.1][m];
   var t=essai===null?h+d.getMinutes()/60:essai, jour=t>=lever-.3&&t<coucher+.3, doux=jour&&(t<lever+.7||t>coucher-.8);
   decor=noir?'nuit noir':!jour?'nuit':doux?'soir':'';
-  habiller();
+  // Matin et soir, le soleil descend derriere les collines (ou en sort)
+  var bas=!doux?0:t<12?(lever+.7-t):(t-coucher+.8);
+  $('soleil').style.transform=decor==='soir'?'translate(-17.5rem,'+(9+Math.min(1,bas)*13).toFixed(1)+'rem) scale(1.45)':'';
+  lune();habiller();
+}
+// Dessine l'ombre de la vraie phase de la lune (hemisphere nord)
+function lune(){
+  var p=((Date.now()-Date.UTC(2000,0,6,18,14))/864e5/29.530589)%1, croit=p<.5, q=croit?p:1-p, s='';
+  for(var i=0;i<3;i++){
+    var c=Math.cos(2*Math.PI*q)-(i-1)*.05;c=Math.max(-1,Math.min(1,c));
+    s+='<path opacity=".5" d="M100 49A51 51 0 0 0 100 151A'+Math.max(.01,Math.abs(c)*51).toFixed(2)+' 51 0 0 '+(c>0?0:1)+' 100 49z"/>';
+  }
+  $('ombre').setAttribute('transform',croit?'':'translate(200 0) scale(-1 1)');
+  if($('ombre').innerHTML!==s)$('ombre').innerHTML=s;
 }
 function habiller(){document.body.className=decor+(actif?' actif':'')+(leger?' leger':'')}
 // Le bouton apparait quand on bouge la souris ou qu'on touche la telecommande
@@ -200,10 +258,16 @@ function decorer(){
   var i,s='',N=[[9,5.2,10],[24,3.1,-90],[15,9.5,-140],[7,1.5,-40]];
   for(i=0;i<N.length;i++)s+='<svg viewBox="0 0 150 80" style="top:'+(N[i][1]-1)+'rem;width:'+N[i][0]+'rem;opacity:'+[.85,.95,.7,.6][i]+';animation-duration:'+[190,240,160,210][i]+'s;animation-delay:'+(N[i][2]-60)+'s"><path d="M30 76a30 30 0 0 1 7-59 46 46 0 0 1 66-2 37 37 0 0 1 30 23 19 19 0 0 1-4 38z"/></svg>';
   $('nuages').innerHTML=s;s='';
-  for(i=0;i<34;i++){var g=i%5?.28:.5;s+='<i style="left:'+(i*37.7%98+1)+'rem;top:'+(i*i*3.7%29+1)+'rem;width:'+g+'rem;height:'+g+'rem;animation-delay:-'+(i*1.7%5)+'s;animation-duration:'+(4+i%4)+'s"></i>'}
+  for(i=0;i<46;i++){var g=[.24,.34,.46][i%3];s+='<i style="left:'+(i*37.7%98+1).toFixed(1)+'rem;top:'+(i*i*3.7%28+1).toFixed(1)+'rem;width:'+g+'rem;height:'+g+'rem;animation-delay:-'+(i*1.7%5).toFixed(1)+'s;animation-duration:'+(1.8+i%5*.7).toFixed(1)+'s"></i>'}
+  var E=[[31,1.5,1.9],[49,8.5,2.3],[54,2,1.6],[73,7,2],[76,17,1.5],[96,17,2.1],[51.5,20,1.5],[2,8.8,1.6],[43,12,1.3]];
+  for(i=0;i<E.length;i++)s+='<svg viewBox="0 0 40 40" style="left:'+E[i][0]+'rem;top:'+E[i][1]+'rem;width:'+E[i][2]+'rem;height:'+E[i][2]+'rem;animation-delay:-'+(i*1.3).toFixed(1)+'s;animation-duration:'+(3+i%4*.8).toFixed(1)+'s"><path d="M20 0 23 17 40 20 23 23 20 40 17 23 0 20 17 17z"/></svg>';
   $('etoiles').innerHTML=s;s='';
   for(i=0;i<9;i++)s+='<i style="left:'+(6+i*9.3)+'rem;top:'+(33+i*i*1.9%4)+'rem;animation-delay:-'+(i*3.1%11)+'s;animation-duration:'+(9+i%4*2)+'s"></i>';
-  $('lucioles').innerHTML=s;
+  $('lucioles').innerHTML=s;s='';
+  for(i=0;i<16;i++)s+='<i style="left:'+(i*23.3%96+1).toFixed(1)+'rem;top:'+(27+i*i*1.7%10).toFixed(1)+'rem;animation-delay:-'+(i*2.3%14).toFixed(1)+'s;animation-duration:'+(11+i%5*2)+'s"></i>';
+  $('poussieres').innerHTML=s;s='';
+  for(i=0;i<9;i++){var k=i-4;s+='<svg viewBox="0 0 60 30" style="left:'+Math.abs(k)*2.1+'rem;top:'+(4+k*.9).toFixed(1)+'rem;animation-delay:-'+(i*.23).toFixed(2)+'s"><path d="M4 8Q18 2 30 18Q42 2 56 8"/></svg>'}
+  $('vol').innerHTML=s;
 }
 function afficher(){
   var fin=points[points.length-1], E=$('etat');
@@ -214,11 +278,12 @@ function afficher(){
   $('pres').textContent=p===null?'–':nb(p,0)+NB+'hPa';
   var a=dernier('p',fin.x-3*H,fin.x-4*H);
   $('tend').textContent=p===null||a===null?'':p-a>1?'en hausse':p-a<-1?'en baisse':'stable';
-  var age=Date.now()-fin.x, mn=Math.round(age/6e4), vieux=age>25*6e4;
+  var age=Date.now()-fin.x, vieux=age>25*6e4;
   $('titre').textContent=vieux?'Dernière mesure':'En ce moment';
   E.className=vieux||erreur?'vieux':'';
   var j=new Date(fin.x), auj=j.toDateString()===new Date().toDateString();
-  E.textContent=erreur||(vieux?'La station n’envoie plus depuis '+(auj?'':'le '+j.getDate()+' '+MOIS[j.getMonth()]+' à ')+hm(fin.x):mn<1?'Mesuré à l’instant':'Mesuré il y a '+mn+' min');
+  // Rien a dire quand tout va bien
+  E.textContent=erreur||(vieux?'La station n’envoie plus depuis '+(auj?'':'le '+j.getDate()+' '+MOIS[j.getMonth()]+' à ')+hm(fin.x):'');
 }
 function tracer(m){
   var svg=$('g'+m.k), box=svg.getBoundingClientRect(), W=box.width, Ht=box.height, r=W/28.8, x1=Date.now(), x0=x1-J, pts=[], i, s='';
