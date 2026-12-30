@@ -110,7 +110,7 @@ input{width:100%;min-height:48px;margin-top:6px;padding:8px 12px;border:2px soli
 <dialog id="dlg" aria-labelledby="dlgT"><form id="form">
 <h2 id="dlgT">Relier ta station</h2>
 <label for="canal">Channel ID</label><input id="canal" inputmode="numeric" pattern="[0-9]+" autocomplete="off">
-<p class="aide">Le numéro affiché en haut de ton channel.</p>
+<p class="aide">Laisse vide pour revenir à la station de cette page.</p>
 <label for="cle">Read API Key</label><input id="cle" type="password" autocomplete="off">
 <p class="aide">La clé de <strong>lecture</strong>, pas la Write. Laisse vide si ton channel est public. Elle reste sur cet appareil.</p>
 <div class="actions"><button type="submit">Enregistrer</button><button type="button" id="demo">Voir l'exemple</button><button type="button" id="fermer">Fermer</button></div>
@@ -122,7 +122,10 @@ const M=[{k:'t',f:'field1',nom:'Température',u:'°C',d:1,c:'--temp',min:2},{k:'
 const nb=(v,d)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const val=(v,m)=>v==null?'–':nb(v,m.d)+'\u00a0'+m.u;
 const quand=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+// Channel public de la station : aucune clé à mettre ici, la page est visible par tous
+const CANAL='3632753';
 let conf={};try{conf=JSON.parse(localStorage.getItem('station')||'{}')}catch{}
+if(!conf.canal&&!conf.demo)conf={canal:CANAL};
 let jours=1, recent=[], serie=[], tour=0;
 
 function exemple(j){
@@ -143,7 +146,7 @@ async function lire(q){
   return j.feeds.map(e=>{const o={x:Date.parse(e.created_at)};for(const m of M){const v=parseFloat(e[m.f]);o[m.k]=Number.isFinite(v)?v:null}return o});
 }
 async function charger(){
-  const n=++tour, demo=!conf.canal;
+  const n=++tour, demo=!!conf.demo;
   $('exemple').hidden=!demo;
   try{
     let a,b;
@@ -229,8 +232,8 @@ document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{
 const garder=c=>{conf=c;try{localStorage.setItem('station',JSON.stringify(c))}catch{}recent=[];serie=[];for(const i of ['temp','hum','pres'])$(i).textContent='–';$('tend').textContent='';$('etat').textContent='Chargement…';$('dlg').close();charger()};
 $('regler').onclick=()=>{$('canal').value=conf.canal||'';$('cle').value=conf.cle||'';$('dlg').showModal()};
 $('fermer').onclick=()=>$('dlg').close();
-$('demo').onclick=()=>garder({});
-$('form').onsubmit=e=>{e.preventDefault();const canal=$('canal').value.trim();garder(canal?{canal,cle:$('cle').value.trim()}:{})};
+$('demo').onclick=()=>garder({demo:true});
+$('form').onsubmit=e=>{e.preventDefault();const canal=$('canal').value.trim();garder(canal?{canal,cle:$('cle').value.trim()}:{canal:CANAL})};
 const ro=new ResizeObserver(()=>M.forEach(tracer));ro.observe($('graphs'));
 charger();setInterval(()=>{if(!document.hidden)charger()},6e4);
 }
