@@ -275,8 +275,6 @@ function decorer(){
   for(i=0;i<9;i++){var k=i-4;s+='<svg viewBox="0 0 60 30" style="left:'+Math.abs(k)*2.1+'rem;top:'+(4+k*.9).toFixed(1)+'rem;animation-delay:-'+(i*.23).toFixed(2)+'s"><path d="M4 8Q18 2 30 18Q42 2 56 8"/></svg>'}
   $('vol').innerHTML=s;
 }
-// Tendance simple d'apres la pression sur 3 h : une estimation, pas une vraie prevision
-function tendance(d){return d<=-3?'Le temps se gâte vite':d<-1?'Le temps peut se gâter':d>1?'Le temps s’améliore':'Temps stable'}
 // Ecart avec la meme heure hier, a 30 min pres
 function ecartHier(fin,t){
   var but=fin.x-J, mieux=null, i, e;
@@ -303,7 +301,7 @@ function afficher(){
   $('titre').textContent=vieux?'Dernière mesure':'En ce moment'+(ec===null?'':Math.abs(ec)<.5?', comme hier':', '+nb(Math.abs(ec),1)+NB+'°C de '+(ec>0?'plus':'moins')+' qu’hier');
   E.className=vieux||erreur?'vieux':'';
   var j=new Date(fin.x), auj=j.toDateString()===new Date().toDateString();
-  E.textContent=erreur||(vieux?'La station n’envoie plus depuis '+(auj?'':'le '+j.getDate()+' '+MOIS[j.getMonth()]+' à ')+hm(fin.x):p===null||a===null?'':tendance(p-a));
+  E.textContent=erreur||(vieux?'La station n’envoie plus depuis '+(auj?'':'le '+j.getDate()+' '+MOIS[j.getMonth()]+' à ')+hm(fin.x):'');
 }
 function tracer(m){
   var svg=$('g'+m.k), box=svg.getBoundingClientRect(), W=box.width, Ht=box.height, r=W/21, x1=Date.now(), x0=x1-J, pts=[], i, s='';

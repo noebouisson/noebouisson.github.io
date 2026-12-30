@@ -189,7 +189,7 @@ function maintenant(demo){
   $('temp').textContent=val(der('t'),M[0]);$('hum').textContent=val(der('h'),M[1]);$('pres').textContent=val(der('p'),M[2]);
   const p=der('p'), av=fin&&recent.findLast(e=>e.p!=null&&e.x<=fin.x-3*H&&e.x>fin.x-4*H);
   const d=p!=null&&av?p-av.p:null;
-  $('tend').textContent=d==null?'':d<=-3?'Le temps se gâte vite':d<-1?'Le temps peut se gâter':d>1?'Le temps s\'améliore':'Temps stable';
+  $('tend').textContent=d==null?'':d>1?'En hausse depuis 3 h':d<-1?'En baisse depuis 3 h':'Stable depuis 3 h';
   // Écart avec la même heure hier, à 30 min près
   const t=der('t'), but=fin?fin.x-J:0;
   const h=recent.filter(e=>e.t!=null&&Math.abs(e.x-but)<=18e5).sort((a,b)=>Math.abs(a.x-but)-Math.abs(b.x-but))[0];
