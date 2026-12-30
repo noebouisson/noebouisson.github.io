@@ -197,7 +197,13 @@ h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-r
 .soir .ampoule,.nuit .ampoule{fill:#ffd97a;animation:briller 4s ease-in-out infinite}
 .nuit .ampoule:nth-child(3n){animation-delay:-1.3s}.nuit .ampoule:nth-child(3n+1){animation-delay:-2.6s}
 .souffle{animation:souffle 4.5s ease-in-out infinite}
-.queue{animation:queue 7s ease-in-out infinite}
+/* Le chien : il remue la queue le jour et dort la nuit */
+.poil{fill:#1c1a1f;transition:fill 3s}.bord{stroke:#3b3842;stroke-width:1.2}
+.nuit .poil{fill:#121116;stroke:#565a72;stroke-width:1.2}.noir .poil{fill:#33333c;stroke:#6d6d7a}
+.remue{animation:remuer 5s ease-in-out infinite}.nuit .remue{animation:none}
+.tete{animation:pencher 11s ease-in-out infinite}.nuit .tete{animation:none;transform:translateY(5px)}
+.yeux{animation:cligner 5.5s linear infinite}.langue{animation:haleter .7s ease-in-out infinite}
+.dodo{opacity:0}.nuit .dodo{opacity:1}.nuit .yeux,.nuit .gueule{display:none}
 .oreille{animation:oreille 9s linear infinite}
 .zzz{fill:currentColor;font-weight:700;opacity:0;animation:zzz 6s linear infinite}
 .vapeur{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;opacity:0;animation:vapeur 5s ease-in-out infinite}
@@ -209,9 +215,12 @@ h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-r
 @keyframes flotter{50%{transform:skewX(-1.6deg) scaleX(1.05)}}
 @keyframes lampe{50%{transform:scale(1.05);opacity:.86}}
 @keyframes souffle{50%{transform:scaleY(1.05)}}
-@keyframes queue{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-9deg)}90%{transform:rotate(5deg)}}
+@keyframes remuer{0%,50%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(9deg)}16%,32%{transform:rotate(-5deg)}}
+@keyframes pencher{0%,55%,85%,100%{transform:rotate(0)}62%,78%{transform:rotate(-8deg)}}
+@keyframes cligner{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes haleter{50%{transform:scaleY(1.14)}}
 @keyframes oreille{0%,46%,50%,54%,100%{transform:rotate(0)}48%,52%{transform:rotate(-14deg)}}
-@keyframes zzz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.8}100%{opacity:0;transform:translate(-22px,-15px)}}
+@keyframes zzz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.8}100%{opacity:0;transform:translate(16px,-26px)}}
 @keyframes vapeur{0%{opacity:0;transform:translateY(5px)}45%{opacity:.75}100%{opacity:0;transform:translateY(-9px)}}
 @keyframes led{0%{opacity:1}12%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

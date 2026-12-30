@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Météo télé : intérieur</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-<link rel="stylesheet" href="tele.css?v=1">
+<link rel="stylesheet" href="tele.css?v=2">
 </head>
 <body class="dedans">
 <div id="sol"></div>
@@ -21,13 +21,26 @@
 <svg id="meubles" viewBox="0 0 1000 385" aria-hidden="true">
 <g><path class="fil" d="M-10 4Q110 42 200 6Q320 44 425 6Q545 44 650 6Q740 40 800 8"/><circle class="ampoule" cx="40" cy="17" r="5"/><circle class="ampoule" cx="95" cy="23" r="5"/><circle class="ampoule" cx="150" cy="21" r="5"/><circle class="ampoule" cx="215" cy="13" r="5"/><circle class="ampoule" cx="265" cy="21" r="5"/><circle class="ampoule" cx="320" cy="25" r="5"/><circle class="ampoule" cx="375" cy="21" r="5"/><circle class="ampoule" cx="440" cy="13" r="5"/><circle class="ampoule" cx="490" cy="21" r="5"/><circle class="ampoule" cx="545" cy="25" r="5"/><circle class="ampoule" cx="600" cy="21" r="5"/><circle class="ampoule" cx="665" cy="13" r="5"/><circle class="ampoule" cx="710" cy="21" r="5"/><circle class="ampoule" cx="760" cy="22" r="5"/></g>
 <path d="M776 14H1000" stroke="#8c5a35" stroke-width="6" stroke-linecap="round"/><circle cx="776" cy="14" r="6" fill="#6b4226"/>
-<ellipse cx="722" cy="373" rx="86" ry="10" fill="#3585da"/><ellipse cx="722" cy="373" rx="68" ry="7" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
-<g fill="#e08a3c"><path class="queue" style="transform-origin:772px 366px" d="M762 372C792 374 800 356 790 346C786 342 780 346 783 351C788 360 776 364 758 361z"/>
-<path class="souffle" style="transform-origin:725px 372px" d="M668 372C666 338 704 326 734 330C766 334 780 352 774 372z"/>
-<g><path class="oreille" style="transform-origin:672px 344px" d="M664 348 662 330 678 340z"/><path d="M688 340 702 331 701 349z"/><ellipse cx="682" cy="356" rx="22" ry="17"/></g></g>
-<g fill="none" stroke="#a85d1f" stroke-width="3" stroke-linecap="round"><path d="M722 332C720 340 721 346 724 351M738 331C737 339 739 346 743 351M753 336C753 342 755 347 759 351"/></g>
-<g fill="none" stroke="#5a2f12" stroke-width="2" stroke-linecap="round"><path d="M669 356Q673 360 677 356M687 356Q691 360 695 356M680 363Q682 365 684 363"/></g>
-<g font-size="15"><text class="zzz" x="676" y="334">z</text><text class="zzz" x="668" y="336" style="animation-delay:-3s">z</text></g>
+<g transform="translate(347 215)">
+<path d="M2 150C8 134 60 127 112 127S212 134 220 150C222 161 200 164 112 164S0 161 2 150z" fill="#9db3b4"/><path d="M16 152Q40 142 62 154M176 140Q196 144 206 154M150 157Q172 150 192 159" fill="none" stroke="#7f9899" stroke-width="2.5" stroke-linecap="round"/>
+<g class="remue" style="transform-origin:56px 138px"><path class="poil" d="M60 126C38 112 14 118 8 134C4 148 20 155 36 151C50 148 60 144 62 136z"/><path d="M8 134C4 148 20 155 32 152C25 146 23 132 28 119C17 121 10 127 8 134z" fill="#fff"/></g>
+<path class="poil souffle" style="transform-origin:100px 150px" d="M42 150C26 114 42 76 84 70C122 64 156 78 164 106C171 128 166 145 160 150z"/>
+<path d="M102 90C98 108 104 118 102 126L110 122L113 136L122 128L131 136L134 122L142 126C140 118 146 108 142 90z" fill="#fff"/>
+<path class="poil" d="M90 104C84 122 90 136 94 142H112C112 128 108 114 104 100zM154 104C160 122 154 136 150 142H132C132 128 136 114 140 100z"/>
+<path d="M91 130C90 142 90 150 92 156H112C114 146 113 136 111 128Q101 134 91 130zM153 130C154 142 154 150 152 156H132C130 146 131 136 133 128Q143 134 153 130z" fill="#b5622a"/>
+<path d="M90 153C89 162 95 163 102 163S115 162 113 153Q108 148 102 151Q95 148 90 153zM154 153C155 162 149 163 142 163S129 162 131 153Q136 148 142 151Q149 148 154 153z" fill="#fff"/><path d="M98 156V162M106 156V162M138 156V162M146 156V162" stroke="#b9aea4" stroke-width="1.5" stroke-linecap="round"/>
+<g class="tete" style="transform-origin:122px 98px">
+<path class="poil" d="M122 24C146 24 156 42 155 60C154 82 140 97 122 97S90 82 89 60C88 42 98 24 122 24z"/>
+<path d="M91 66C92 86 102 96 114 96C108 88 106 80 109 70C103 71 97 63 91 66zM153 66C152 86 142 96 130 96C136 88 138 80 135 70C141 71 147 63 153 66z" fill="#b5622a"/>
+<path d="M122 25C118 28 120 42 119 50C117 59 109 65 107 76C107 89 115 94 122 94S137 89 137 76C135 65 127 59 125 50C124 42 126 28 122 25z" fill="#fff"/>
+<g class="oreille" style="transform-origin:100px 36px"><path class="poil bord" d="M102 32C86 28 74 46 75 68C76 82 86 87 92 78C97 66 99 52 104 42z"/></g><path class="poil bord" d="M142 32C158 28 170 46 169 68C168 82 158 87 152 78C147 66 145 52 140 42z"/>
+<ellipse cx="107" cy="43" rx="4.6" ry="3.2" fill="#c06a2e"/><ellipse cx="137" cy="43" rx="4.6" ry="3.2" fill="#c06a2e"/>
+<g class="yeux" style="transform-origin:122px 55px"><circle cx="107" cy="55" r="5.4" fill="#7a4520"/><circle cx="137" cy="55" r="5.4" fill="#7a4520"/><circle cx="107" cy="55" r="3.4" fill="#0d0b0e"/><circle cx="137" cy="55" r="3.4" fill="#0d0b0e"/><circle cx="108.6" cy="53.2" r="1.5" fill="#fff"/><circle cx="138.6" cy="53.2" r="1.5" fill="#fff"/></g>
+<path class="dodo" d="M101 55Q107 60 113 55M131 55Q137 60 143 55" fill="none" stroke="#c9a88f" stroke-width="2.2" stroke-linecap="round"/>
+<g class="gueule"><path d="M110 82Q122 88 134 82Q133 98 122 98T110 82z" fill="#4a1820"/><path class="langue" style="transform-origin:122px 88px" d="M116 89Q122 86 128 89Q129 100 122 100T116 89z" fill="#ef7f8d"/></g>
+<path class="dodo" d="M113 83Q118 87 122 83Q126 87 131 83" fill="none" stroke="#4a1820" stroke-width="2" stroke-linecap="round"/>
+<path d="M114 71C114 67 118 66 122 66S130 67 130 71S125 79 122 79S114 75 114 71z" fill="#17151a"/><ellipse cx="119.5" cy="69.5" rx="2.5" ry="1.3" fill="#77727d"/></g>
+<g font-size="17" class="dodo"><text class="zzz" x="172" y="34">z</text><text class="zzz" x="180" y="26" style="animation-delay:-3s">z</text></g></g>
 <path d="M812 306V376M972 306V376" stroke="#6b4226" stroke-width="8" stroke-linecap="round"/><path d="M800 297H986V308H800z" fill="#8c5a35"/><path d="M822 308H962V328H822z" fill="#7a4b2b"/><circle cx="892" cy="318" r="3.5" fill="#f3d9a4"/>
 <g class="tige" style="transform-origin:833px 272px"><path d="M833 274C831 250 829 238 833 216M833 262C822 250 818 244 812 238M833 256C846 246 850 240 856 230" fill="none" stroke="#257646" stroke-width="3"/><g fill="#2f8f55"><path d="M833 220C822 210 824 194 833 186C842 194 844 210 833 220z"/><path d="M814 242C800 242 793 232 793 222C806 222 815 230 814 242z"/><path d="M854 234C853 221 861 212 872 211C873 223 866 233 854 234z"/><path d="M831 246C817 247 810 238 809 229C821 228 831 235 831 246z"/><path d="M834 240C835 228 844 221 854 222C853 233 846 240 834 240z"/></g></g>
 <path d="M815 270H851L846 297H820z" fill="#e4572e"/><path d="M812 266H854V274H812z" fill="#c9451f"/>
@@ -52,6 +65,6 @@
 <a id="autre" href="tele-exterieur.html">Voir l’extérieur</a>
 </div>
 </div>
-<script src="tele.js?v=1"></script>
+<script src="tele.js?v=2"></script>
 </body>
 </html>
