@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Météo télé</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* 100rem x 56.25rem = tout l'écran en 16:9. Code simple exprès : les navigateurs de télé sont souvent anciens. */
+html{font-size:1vw}
+@media(min-aspect-ratio:16/9){html{font-size:1.7778vh}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#d5f0fb;color:#10243a;font-family:"Atkinson Hyperlegible",Verdana,sans-serif;line-height:1.1;cursor:none}
+#ciel{position:absolute;top:0;left:0;width:100%;height:100%}
+#sol{position:absolute;left:0;right:0;bottom:0;height:25%;background:#fff}
+#scene{position:absolute;left:50%;top:50%;width:100rem;height:56.25rem;margin:-28.125rem 0 0 -50rem}
+#scene>svg{position:absolute;left:0;top:0;width:100rem;height:38.5rem;overflow:visible}
+#infos{position:absolute;left:0;top:0;width:100%;height:100%}
+#infos>div{position:absolute}
+#heure{left:4rem;top:2.6rem;font-size:5rem;font-weight:700}
+#date{left:19rem;top:4.5rem;font-size:2.6rem}
+#titre{left:4rem;top:11rem;font-size:2.8rem}
+#temp{left:3.6rem;top:14rem;font-size:17rem;font-weight:700;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+#temp span{font-size:7rem;vertical-align:top;position:relative;top:1.4rem;margin-left:1rem;letter-spacing:0}
+#etat{left:4rem;top:32.4rem;font-size:2.2rem}
+#etat.vieux{padding:.5rem 1.2rem;border-radius:1rem;background:#ffd43b;color:#10243a;font-weight:700}
+.stat{left:55.5rem;font-size:2.4rem;white-space:nowrap}
+.stat b{display:block;font-size:5rem}
+#bas{position:absolute;left:0;top:38.5rem;width:100%;height:17.75rem;padding:1.8rem 4rem 0;background:#fff;display:-webkit-flex;display:flex}
+#bas>div{width:28.8rem;margin-right:2.8rem}
+#bas>div:last-child{margin-right:0}
+h2{margin:0;font-size:2.1rem}
+h2 i{display:inline-block;width:1.3rem;height:1.3rem;margin-right:.8rem;border-radius:50%}
+#bas p{margin:.4rem 0 .5rem;font-size:1.8rem;color:#4a5d70}
+#bas svg{display:block;width:28.8rem;height:9.4rem}
+#bas text{font-size:1.5rem;fill:#4a5d70}
+#bas line{stroke:#d7e0e8}
+.nuit{background:#2c5685;color:#f2f7fc}
+.nuit #bas,.nuit #sol{background:#12263c}
+.nuit #bas p{color:#b4c5d6}.nuit #bas text{fill:#b4c5d6}.nuit #bas line{stroke:#2c435c}
+.n{display:none}.nuit .n{display:inline}.nuit .j{display:none}
+</style>
+</head>
+<body>
+<svg id="ciel" preserveAspectRatio="none" viewBox="0 0 10 10" aria-hidden="true"><defs>
+<linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b4ec"/><stop offset=".7" stop-color="#d5f0fb"/></linearGradient>
+<linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1830"/><stop offset=".7" stop-color="#2c5685"/></linearGradient></defs>
+<path class="j" d="M0 0H10V10H0z" fill="url(#gj)"/><path class="n" d="M0 0H10V10H0z" fill="url(#gn)"/></svg>
+<div id="sol"></div>
+<div id="scene">
+<svg viewBox="0 0 1600 616" aria-hidden="true">
+<g class="j"><circle cx="1420" cy="130" r="66" fill="#ffd43b"/><path d="M1080 190a30 30 0 0 1 7-59 46 46 0 0 1 86-12 37 37 0 0 1 55 33 19 19 0 0 1-4 38z" fill="#fff"/>
+<path d="M-900 560Q250 470 640 545T1300 500T2500 530V640H-900z" fill="#a9d8b4"/><path d="M-900 600Q500 520 900 580T1600 555T2500 580V640H-900z" fill="#5fb573"/></g>
+<g class="n"><circle cx="1420" cy="130" r="66" fill="#f4f1dc"/><g fill="#f4f1dc"><circle cx="1130" cy="70" r="4"/><circle cx="1260" cy="150" r="3"/><circle cx="1540" cy="60" r="4"/><circle cx="930" cy="40" r="3"/><circle cx="1520" cy="230" r="3"/></g>
+<path d="M-900 560Q250 470 640 545T1300 500T2500 530V640H-900z" fill="#23506a"/><path d="M-900 600Q500 520 900 580T1600 555T2500 580V640H-900z" fill="#1b4354"/></g>
+<g transform="translate(50 0)"><ellipse cx="1392" cy="588" rx="110" ry="10" fill="#0a1830" opacity=".25"/>
+<path d="M1333 420 1312 584M1433 420 1454 584M1322 500H1444" stroke="#8c5a35" stroke-width="12" stroke-linecap="round"/>
+<path d="M1300 300H1466V430H1300z" fill="#fff"/><path d="M1424 300H1466V430H1424z" fill="#c9d6e2"/>
+<path d="M1313 319H1412M1313 338H1412M1313 357H1412M1313 376H1412M1313 395H1412M1313 414H1412" stroke="#9db0c2" stroke-width="7"/>
+<path d="M1435 319H1457M1435 338H1457M1435 357H1457M1435 376H1457M1435 395H1457M1435 414H1457" stroke="#8399ae" stroke-width="7"/>
+<path d="M1282 302 1309 268H1457L1484 302z" fill="#e4572e"/><path d="M1282 302H1484V312H1282z" fill="#ad3b1b"/></g>
+</svg>
+<div id="bas">
+<div><h2><i style="background:#e05a22"></i>Température</h2><p id="mt">&nbsp;</p><svg id="gt"></svg></div>
+<div><h2><i style="background:#3585da"></i>Humidité</h2><p id="mh">&nbsp;</p><svg id="gh"></svg></div>
+<div><h2><i style="background:#8a66de"></i>Pression</h2><p id="mp">&nbsp;</p><svg id="gp"></svg></div>
+</div>
+<div id="infos">
+<div id="heure"></div><div id="date"></div>
+<div id="titre">En ce moment</div><div id="temp">–</div>
+<div id="etat">Chargement…</div>
+<div class="stat" style="top:13.4rem">Humidité<b id="hum">–</b></div>
+<div class="stat" style="top:23.4rem">Pression<b id="pres">–</b><span id="tend"></span></div>
+</div>
+</div>
+<script>
+(function(){
+var CANAL='3632753', H=36e5, J=24*H, NB='\u00a0', points=[], erreur='', decal=0, ouvert=Date.now();
+var M=[{k:'t',f:'field1',u:'°C',d:1,c:'#e05a22',min:2},{k:'h',f:'field2',u:'%',d:0,c:'#3585da',min:10},{k:'p',f:'field3',u:'hPa',d:1,c:'#8a66de',min:4}];
+var JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'], MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function $(i){return document.getElementById(i)}
+function nb(v,d){return v.toFixed(d).replace('.',',').replace('-','\u2212').replace(/(\d)(\d{3})(?=,|$)/,'$1'+NB+'$2')}
+function hm(t){var d=new Date(t);return d.getHours()+NB+'h'+NB+('0'+d.getMinutes()).slice(-2)}
+function dernier(k,avant,apres){for(var i=points.length-1;i>=0;i--){var e=points[i];if(e.x<apres)break;if(e.x<=avant&&e[k]!==null)return e[k]}return null}
+
+function horloge(){
+  var d=new Date(), h=d.getHours(), m=d.getMonth(), ete=m>2&&m<9;
+  $('heure').textContent=('0'+h).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  $('date').textContent=JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[m];
+  document.body.className=h>=(ete?7:8)&&h<(ete?21:18)?'':'nuit';
+}
+function afficher(){
+  var fin=points[points.length-1], E=$('etat');
+  if(!fin){E.className='vieux';E.textContent=erreur||'Aucune mesure reçue';return}
+  var t=dernier('t',fin.x,fin.x-9e5), h=dernier('h',fin.x,fin.x-9e5), p=dernier('p',fin.x,fin.x-9e5);
+  $('temp').innerHTML=t===null?'–':nb(t,1)+'<span>°C</span>';
+  $('hum').textContent=h===null?'–':nb(h,0)+NB+'%';
+  $('pres').textContent=p===null?'–':nb(p,0)+NB+'hPa';
+  var a=dernier('p',fin.x-3*H,fin.x-4*H);
+  $('tend').textContent=p===null||a===null?'':p-a>1?'en hausse':p-a<-1?'en baisse':'stable';
+  var age=Date.now()-fin.x, mn=Math.round(age/6e4), vieux=age>25*6e4;
+  $('titre').textContent=vieux?'Dernière mesure':'En ce moment';
+  E.className=vieux||erreur?'vieux':'';
+  var j=new Date(fin.x), auj=j.toDateString()===new Date().toDateString();
+  E.textContent=erreur||(vieux?'La station n’envoie plus depuis '+(auj?'':'le '+j.getDate()+' '+MOIS[j.getMonth()]+' à ')+hm(fin.x):mn<1?'Mesuré à l’instant':'Mesuré il y a '+mn+' min');
+}
+function tracer(m){
+  var svg=$('g'+m.k), box=svg.getBoundingClientRect(), W=box.width, Ht=box.height, r=W/28.8, x1=Date.now(), x0=x1-J, pts=[], i, s='';
+  for(i=0;i<points.length;i++)if(points[i].x>=x0&&points[i][m.k]!==null)pts.push(points[i]);
+  if(!pts.length){$('m'+m.k).textContent='Aucune mesure en 24 h';svg.innerHTML='';return}
+  var lo=1/0, hi=-1/0;for(i=0;i<pts.length;i++){lo=Math.min(lo,pts[i][m.k]);hi=Math.max(hi,pts[i][m.k])}
+  $('m'+m.k).textContent='De '+nb(lo,m.d)+' à '+nb(hi,m.d)+NB+m.u+' en 24 h';
+  var marge=Math.max(m.min-(hi-lo),(hi-lo)*.15)/2, y0=lo-marge, y1=hi+marge, bas=Ht-2.3*r, haut=.4*r;
+  function X(t){return (t-x0)/J*W} function Y(v){return haut+(y1-v)/(y1-y0)*(bas-haut)}
+  s+='<line x1="0" x2="'+W+'" y1="'+bas+'" y2="'+bas+'" stroke-width="'+(.12*r)+'"/>';
+  var d=new Date(x0);d.setMinutes(0,0,0);
+  for(i=0;i<26;i++){d.setHours(d.getHours()+1);if(+d>x1)break;if(d.getHours()%6)continue;var x=X(+d);if(x<1.8*r||x>W-1.8*r)continue;
+    s+='<text x="'+x+'" y="'+(Ht-.4*r)+'" text-anchor="middle">'+d.getHours()+' h</text>'}
+  // Un trou dans les mesures coupe la courbe
+  var bout=[], trou=30*6e4;
+  function fermer(){
+    if(!bout.length)return;
+    if(bout.length===1){s+='<circle cx="'+X(bout[0].x)+'" cy="'+Y(bout[0][m.k])+'" r="'+(.35*r)+'" fill="'+m.c+'"/>'}
+    else{var l=[];for(var q=0;q<bout.length;q++)l.push(X(bout[q].x).toFixed(1)+' '+Y(bout[q][m.k]).toFixed(1));l=l.join('L');
+      s+='<path d="M'+l+'L'+X(bout[bout.length-1].x)+' '+bas+'L'+X(bout[0].x)+' '+bas+'z" fill="'+m.c+'" opacity=".18"/><path d="M'+l+'" fill="none" stroke="'+m.c+'" stroke-width="'+(.32*r)+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+    bout=[];
+  }
+  for(i=0;i<pts.length;i++){if(bout.length&&pts[i].x-bout[bout.length-1].x>trou)fermer();bout.push(pts[i])}
+  fermer();svg.innerHTML=s;
+}
+function tout(){afficher();for(var i=0;i<M.length;i++)tracer(M[i])}
+function charger(){
+  var q=new XMLHttpRequest();
+  q.open('GET','https://api.thingspeak.com/channels/'+CANAL+'/feeds.json?results=1500&_='+Date.now());
+  q.timeout=2e4;
+  q.onload=function(){
+    var j=null;try{j=JSON.parse(q.responseText)}catch(e){}
+    if(q.status!==200||!j||!j.feeds){erreur='ThingSpeak ne répond pas bien';return tout()}
+    erreur='';points=[];
+    for(var i=0;i<j.feeds.length;i++){var e=j.feeds[i], o={x:Date.parse(e.created_at)};
+      for(var n=0;n<M.length;n++){var v=parseFloat(e[M[n].f]);o[M[n].k]=isFinite(v)?v:null}
+      // 0 % d'humidité = lecture ratée du DHT11
+      if(o.h!==null&&o.h<=0)o.h=null;
+      points.push(o)}
+    tout();
+  };
+  q.onerror=q.ontimeout=function(){erreur='Pas de connexion internet';tout()};
+  q.send();
+}
+horloge();setInterval(horloge,5e3);
+charger();setInterval(function(){
+  charger();
+  // Bouge de quelques pixels pour ne pas marquer la dalle
+  decal=(decal+1)%8;$('infos').style.left=[0,2,4,6,8,6,4,2][decal]+'px';
+  if(!erreur&&points.length&&Date.now()-ouvert>12*H)location.reload();
+},6e4);
+window.onresize=tout;
+// Demande à l'écran de rester allumé, si la télé sait le faire
+function rester(){if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen')['catch'](function(){})}
+rester();document.addEventListener('visibilitychange',rester);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tout);
+})();
+</script>
+</body>
+</html>
